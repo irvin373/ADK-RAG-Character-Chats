@@ -95,6 +95,18 @@ Deno.test('attachment dimensions: positive integers kept, else null; null withou
   const n = ok({ ...base, attachment_width: 800, attachment_height: 600 });
   assertEquals([n.attachment_path, n.attachment_width, n.attachment_height], [null, null, null]);
 });
+Deno.test('non-uuid session_id is bad_request, even with a matching path', () => {
+  fail({ ...base, session_id: '..', attachment_path: `${U}/../a.jpg` }, 400, 'bad_request');
+  fail({ ...base, session_id: 'abc' }, 400, 'bad_request');
+  assertEquals(ok({ ...base, session_id: S.toUpperCase() }).session_id, S.toUpperCase());
+});
+Deno.test('any dot segment, null byte refused; %2e%2e is a literal file name', () => {
+  fail({ ...base, attachment_path: `${U}/../${S}/a.jpg` }, 403, 'bad_attachment');
+  fail({ ...base, attachment_path: `${U}/${S}/a\0.jpg` }, 403, 'bad_attachment');
+  fail({ ...base, attachment_path: `./${S}/a.jpg` }, 403, 'bad_attachment');
+  // Storage treats the name literally (no URL decoding of the object key), so this is allowed.
+  assertEquals(ok({ ...base, attachment_path: `${U}/${S}/%2e%2e` }).attachment_path, `${U}/${S}/%2e%2e`);
+});
 Deno.test('sse formats an event', () => {
   assertEquals(sse('mood', { mood: 'x' }), 'event: mood\ndata: {"mood":"x"}\n\n');
 });

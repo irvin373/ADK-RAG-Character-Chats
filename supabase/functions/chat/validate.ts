@@ -17,17 +17,19 @@ export type ValidationResult =
   | { ok: false; status: number; error: string };
 
 const NOTE_QUOTE_MAX = 300;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const fail = (status: number, error: string): ValidationResult => ({ ok: false, status, error });
 
 // Exactly <userId>/<sessionId>/<file>: no empty, '.' or '..' segments, no backslash.
 function attachmentPathOk(path: string, userId: string, sessionId: string): boolean {
-  if (path.includes('\\')) return false;
+  if (path.includes('\\') || path.includes('\0')) return false;
   const parts = path.split('/');
   if (parts.length !== 3) return false;
-  const [owner, session, file] = parts;
-  if (owner !== userId || session !== sessionId) return false;
-  return file !== '' && file !== '.' && file !== '..';
+  // Any empty, '.' or '..' segment is refused, whatever it is compared to.
+  if (parts.some((p) => p === '' || p === '.' || p === '..')) return false;
+  const [owner, session] = parts;
+  return owner === userId && session === sessionId;
 }
 
 function dimension(v: unknown): number | null {
@@ -43,7 +45,7 @@ export function validateTurnRequest(
     return fail(400, 'bad_request');
   }
   const b = body as Record<string, unknown>;
-  if (typeof b.session_id !== 'string' || !b.session_id) return fail(400, 'bad_request');
+  if (typeof b.session_id !== 'string' || !UUID_RE.test(b.session_id)) return fail(400, 'bad_request');
   if (typeof b.client_turn_id !== 'string' || !b.client_turn_id) return fail(400, 'bad_request');
 
   const opening = b.opening === true;
