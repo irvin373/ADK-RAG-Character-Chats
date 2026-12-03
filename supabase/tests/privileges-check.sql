@@ -26,6 +26,7 @@ declare
   v_problems text;
   v_triggers integer := 0;
   v_missing integer := 0;
+  v_ext_fns integer;
 begin
   for r in
     select p.oid, p.proname, p.proowner, p.proacl, p.prosecdef, p.proconfig,
@@ -118,6 +119,17 @@ begin
     v_report := v_report || format(E'PASS: all %s listed functions exist\n',
       cardinality(v_auth_list) + cardinality(v_service_list));
   end if;
+
+  -- The R1 exclusion above must not hide an extension installed into public:
+  -- extensions live in schema "extensions", so public has no member functions.
+  select count(*) into v_ext_fns
+    from pg_proc p
+    join pg_depend d on d.classid = 'pg_proc'::regclass and d.objid = p.oid
+                    and d.deptype = 'e'
+   where p.pronamespace = 'public'::regnamespace;
+  v_report := v_report || case when v_ext_fns = 0
+    then E'PASS: 0 extension-member functions in schema public\n'
+    else format(E'FAIL: %s extension-member functions in schema public\n', v_ext_fns) end;
 
   raise exception '%', v_report;
 end;
