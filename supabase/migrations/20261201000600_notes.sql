@@ -49,11 +49,10 @@ create index character_notes_character_idx
 
 alter table public.character_notes enable row level security;
 
--- Live rows only. Visibility per user is enforced by live_character_notes();
--- there is no insert/update/delete policy (service role writes).
-create policy "live notes are public"
-  on public.character_notes for select
-  using (expires_at > now());
+-- Server-only: RLS on, deliberately no client policy. A direct select would
+-- bypass the V9/C11 rule (a note is shown only to someone who has opened a
+-- conversation with the character); clients read through
+-- live_character_notes(), which is security definer and enforces it.
 
 -- ------------------------------------------------------------ social world
 create table public.social_events (
