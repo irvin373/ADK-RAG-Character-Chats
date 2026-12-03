@@ -162,3 +162,4 @@ vite.config.ts.timestamp-*
 supabase/.temp
 node_modules
 .superpowers/
+.atl/
