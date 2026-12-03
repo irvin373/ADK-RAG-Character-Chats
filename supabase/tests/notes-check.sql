@@ -201,7 +201,18 @@ begin
     then E'PASS live_character_notes exposes the incident tone\n'
     else E'FAIL tone was ' || coalesce(v_tone, 'null') || E', expected petty\n' end;
 
+  -- Direct table reads must not bypass the visibility rule, even for a user
+  -- who does have a session with the character.
+  select count(*) into v_count from public.character_notes;
+  v_report := v_report || case when v_count = 0
+    then E'PASS authenticated direct select on character_notes returns 0 rows (user with a session)\n'
+    else E'FAIL authenticated read ' || v_count || E' character_notes rows directly\n' end;
+
   perform set_config('request.jwt.claims', json_build_object('sub', v_nochat::text)::text, true);
+  select count(*) into v_count from public.character_notes;
+  v_report := v_report || case when v_count = 0
+    then E'PASS authenticated direct select on character_notes returns 0 rows (user with no session)\n'
+    else E'FAIL user with no session read ' || v_count || E' character_notes rows directly\n' end;
   select count(*) into v_count from public.live_character_notes();
   v_report := v_report || case when v_count = 0
     then E'PASS a player with no conversations sees no character notes\n'
@@ -214,6 +225,14 @@ begin
     else E'FAIL no-subject caller saw ' || v_count || E' note(s)\n' end;
 
   perform set_config('role', 'anon', true);
+  begin
+    select count(*) into v_count from public.character_notes;
+    v_report := v_report || case when v_count = 0
+      then E'PASS anon direct select on character_notes returns 0 rows\n'
+      else E'FAIL anon read ' || v_count || E' character_notes rows\n' end;
+  exception when insufficient_privilege then
+    v_report := v_report || E'PASS anon direct select on character_notes is refused (42501)\n';
+  end;
   begin
     perform * from public.live_character_notes();
     v_report := v_report || E'FAIL anon could call live_character_notes\n';
@@ -235,15 +254,15 @@ begin
   begin
     insert into public.character_notes (character_id, kind, body) values (v_c1, 'text', 'forged');
     v_report := v_report || E'FAIL client inserted a character note\n';
-  exception when others then
-    v_report := v_report || E'PASS client cannot write character_notes\n';
+  exception when insufficient_privilege then
+    v_report := v_report || E'PASS client cannot write character_notes (42501)\n';
   end;
   begin
     insert into public.user_notes (user_id, body, expires_at)
     values (v_uid, 'direct', now() + interval '1 hour');
     v_report := v_report || E'FAIL client inserted into user_notes directly\n';
-  exception when others then
-    v_report := v_report || E'PASS client cannot write user_notes directly\n';
+  exception when insufficient_privilege then
+    v_report := v_report || E'PASS client cannot write user_notes directly (42501)\n';
   end;
   begin
     perform * from public.character_social_context(v_c1);
