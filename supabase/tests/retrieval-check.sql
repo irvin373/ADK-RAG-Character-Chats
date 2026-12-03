@@ -123,10 +123,11 @@ begin
     else format(E'FAIL: memories returned %s\n', v_ids) end;
 
   -- ai_generations + log_generation.
-  perform public.log_generation('chat', v_char, null, null, 'sys', 'in', 'out', 'm', 'stop', 12, null);
-  select count(*) into v_n from public.ai_generations where kind = 'chat' and system_prompt = 'sys' and latency_ms = 12;
+  perform public.log_generation('chat', v_char, null, null, 'sys', 'in', 'out', 'm', 'stop', 12, null, v_user);
+  select count(*) into v_n from public.ai_generations
+   where kind = 'chat' and system_prompt = 'sys' and latency_ms = 12 and user_id = v_user;
   v_report := v_report || case when v_n = 1
-    then E'PASS: log_generation writes a row\n' else format(E'FAIL: %s rows logged\n', v_n) end;
+    then E'PASS: log_generation writes a row with the caller''s user_id\n' else format(E'FAIL: %s rows logged\n', v_n) end;
   -- logging never fails the caller (bad FK is swallowed).
   begin
     perform public.log_generation('chat', gen_random_uuid());

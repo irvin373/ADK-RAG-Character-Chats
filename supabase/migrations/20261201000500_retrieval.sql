@@ -142,9 +142,12 @@ create table public.ai_generations (
   id uuid primary key default gen_random_uuid(),
   /** 'chat' | 'note' | 'note_event' | 'opening' - what was being produced. */
   kind text not null,
+  -- The user whose turn produced it. The log holds that user's chat text,
+  -- so it goes with the account, the conversation and the turn (R17).
+  user_id uuid references auth.users(id) on delete cascade,
   character_id uuid references public.characters(id) on delete set null,
-  session_id uuid references public.chat_sessions(id) on delete set null,
-  turn_id uuid references public.chat_turns(id) on delete set null,
+  session_id uuid references public.chat_sessions(id) on delete cascade,
+  turn_id uuid references public.chat_turns(id) on delete cascade,
   system_prompt text,
   input text,
   output text,
@@ -157,6 +160,9 @@ create table public.ai_generations (
   created_at timestamptz not null default now()
 );
 
+create index ai_generations_user_idx on public.ai_generations (user_id);
+create index ai_generations_session_idx on public.ai_generations (session_id);
+create index ai_generations_turn_idx on public.ai_generations (turn_id);
 create index ai_generations_kind_idx on public.ai_generations (kind, created_at desc);
 create index ai_generations_unrated_idx
   on public.ai_generations (created_at desc) where rating is null;
@@ -176,7 +182,8 @@ create function public.log_generation(
   p_model text default null,
   p_finish_reason text default null,
   p_latency_ms integer default null,
-  p_rejected_reason text default null
+  p_rejected_reason text default null,
+  p_user_id uuid default null
 )
 returns void
 language plpgsql
@@ -185,11 +192,11 @@ set search_path = ''
 as $$
 begin
   insert into public.ai_generations (
-    kind, character_id, session_id, turn_id, system_prompt, input, output,
-    model, finish_reason, latency_ms, rejected_reason
+    kind, user_id, character_id, session_id, turn_id, system_prompt, input,
+    output, model, finish_reason, latency_ms, rejected_reason
   ) values (
-    p_kind, p_character_id, p_session_id, p_turn_id, p_system_prompt, p_input,
-    p_output, p_model, p_finish_reason, p_latency_ms, p_rejected_reason
+    p_kind, p_user_id, p_character_id, p_session_id, p_turn_id, p_system_prompt,
+    p_input, p_output, p_model, p_finish_reason, p_latency_ms, p_rejected_reason
   );
 exception when others then
   null;
@@ -197,8 +204,8 @@ end;
 $$;
 
 revoke all on function public.log_generation(
-  text, uuid, uuid, uuid, text, text, text, text, text, integer, text
+  text, uuid, uuid, uuid, text, text, text, text, text, integer, text, uuid
 ) from public, anon, authenticated;
 grant execute on function public.log_generation(
-  text, uuid, uuid, uuid, text, text, text, text, text, integer, text
+  text, uuid, uuid, uuid, text, text, text, text, text, integer, text, uuid
 ) to service_role;
