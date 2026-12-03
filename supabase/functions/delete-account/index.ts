@@ -6,10 +6,9 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { deleteAccount } from './deleteAccount.ts';
+import { collectImagePaths, PAGE_SIZE, removeInBatches } from './storage.ts';
 
 const BUCKET = 'chat-images';
-const PAGE = 100;
-const REMOVE_BATCH = 1000;
 
 Deno.serve(async (req) => {
   if (req.method !== 'POST') {
@@ -22,45 +21,28 @@ Deno.serve(async (req) => {
     global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
   });
 
-  const { data: auth } = await asUser.auth.getUser();
+  const { data: auth, error: authError } = await asUser.auth.getUser();
   const user = auth?.user;
+  if (authError && authError.status !== undefined && authError.status >= 500) {
+    return Response.json({ error: 'auth_unavailable' }, { status: 500 });
+  }
   if (!user) return Response.json({ error: 'not_authenticated' }, { status: 401 });
 
   const bucket = admin.storage.from(BUCKET);
 
-  // list() is not recursive and is paginated: page through a folder.
-  async function listAll(prefix: string) {
-    const items: { name: string; id: string | null }[] = [];
-    for (let offset = 0;; offset += PAGE) {
-      const { data, error } = await bucket.list(prefix, { limit: PAGE, offset });
-      if (error) throw error;
-      items.push(...(data ?? []));
-      if (!data || data.length < PAGE) return items;
-    }
-  }
-
   try {
     await deleteAccount({
-      // Layout is <userId>/<sessionId>/<file>: walk session folders, then files.
-      async listImagePaths(userId) {
-        const paths: string[] = [];
-        for (const entry of await listAll(userId)) {
-          if (entry.id !== null) {
-            paths.push(`${userId}/${entry.name}`); // stray file at user level
-            continue;
-          }
-          for (const file of await listAll(`${userId}/${entry.name}`)) {
-            if (file.id !== null) paths.push(`${userId}/${entry.name}/${file.name}`);
-          }
-        }
-        return paths;
-      },
-      async removeImages(paths) {
-        for (let i = 0; i < paths.length; i += REMOVE_BATCH) {
-          const { error } = await bucket.remove(paths.slice(i, i + REMOVE_BATCH));
+      listImagePaths: (userId) =>
+        collectImagePaths(async (prefix, offset) => {
+          const { data, error } = await bucket.list(prefix, { limit: PAGE_SIZE, offset });
           if (error) throw error;
-        }
-      },
+          return data ?? [];
+        }, userId, (m) => console.error(m)),
+      removeImages: (paths) =>
+        removeInBatches(async (batch) => {
+          const { error } = await bucket.remove(batch);
+          if (error) throw error;
+        }, paths),
       async deleteUser(userId) {
         const { error } = await admin.auth.admin.deleteUser(userId);
         if (error) throw error;
