@@ -97,3 +97,36 @@ Migration `20261203000100_notes_cron.sql` schedules `post-notes-every-2h` (`0 12
 select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
 select vault.create_secret('<service-role-key>', 'service_role_key');
 ```
+
+## Android client (rag-client)
+
+Native Jetpack Compose Android app (`com.meetup.ragclient`) in [`android/`](android/).
+
+### Prerequisites
+
+- JDK 21
+- Android SDK (`compileSdk 36`, `minSdk 26`) with `ANDROID_HOME` set (or `sdk.dir` in `android/local.properties`)
+
+### Configuration
+
+Copy [`android/local.properties.example`](android/local.properties.example) to `android/local.properties` (never commit `android/local.properties` or real secrets) and fill in your environment values:
+
+```sh
+cp android/local.properties.example android/local.properties
+```
+
+| Property | Purpose |
+| --- | --- |
+| `SUPABASE_URL` | Target Supabase project URL (`https://<project-ref>.supabase.co`) |
+| `SUPABASE_ANON_KEY` | Supabase project anon key |
+| `GOOGLE_WEB_CLIENT_ID` | Google Cloud OAuth Web client ID used for Credential Manager ID-token sign-in |
+
+If keys are left blank, the app still builds and runs, showing an in-app meetup setup notice on the Sign-In screen.
+
+### Build & test
+
+```sh
+cd android && ./gradlew testDebugUnitTest assembleDebug
+```
+
+Meetup legal docs for `rag-client` live in [`docs/legal/privacy-policy.md`](docs/legal/privacy-policy.md) and [`docs/legal/terms.md`](docs/legal/terms.md).
