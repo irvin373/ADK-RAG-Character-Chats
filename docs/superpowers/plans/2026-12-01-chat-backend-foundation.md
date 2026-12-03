@@ -4,18 +4,18 @@
 
 **Goal:** Stand up the independent Supabase backend for the character chat: clean baseline schema, canon content, and the `chat`, `chat-image`, `delete-account` and `embed-canon` edge functions, verified by SQL self-checks and Deno/Node tests.
 
-**Architecture:** A new repository (`<NEW_REPO>`, name from owner item O4) holds the Supabase project: ordered migrations written from scratch (ported from the reference repo with ReelLove coupling removed), SQL self-checks that roll themselves back, edge functions whose testable logic lives in small pure modules, and the canon ingestion scripts. Server logic is Deno; scripts are Node.
+**Architecture:** A new repository (`<NEW_REPO>`, name from owner item O4) holds the Supabase project: ordered migrations written from scratch (ported from the reference repo with reference-app coupling removed), SQL self-checks that roll themselves back, edge functions whose testable logic lives in small pure modules, and the canon ingestion scripts. Server logic is Deno; scripts are Node.
 
 **Tech Stack:** Supabase (Postgres 15 + pgvector, Edge Functions on Deno), Gemini API (`gemini-embedding-001`, chat model alias), Node `--test` for scripts, `deno test` for functions, Supabase CLI.
 
 **Spec:** `docs/superpowers/specs/2026-12-01-character-chat-android-migration-design.md` (this plan covers its delivery slices 1 and 2: sections 5.1-5.5, AC1-AC4, AC6). Remaining plans, written after this one lands: (2) Android client skeleton and chat screen, (3) Chats tab, (4) notes functions, cron and UI, (5) hardening and release.
 
-**Reference repo** (read-only source for every "port from"): `/Users/kana/develop/reellove`, `main`. Paths prefixed `ref:` below are relative to it.
+**Reference repo** (read-only source for every "port from"): `<REFERENCE_REPO>`, `main`. Paths prefixed `ref:` below are relative to it.
 
 ## Starting a new session
 
 1. Create the empty repository `<NEW_REPO>` and start the session with it as the working directory.
-2. Give the session read access to the reference repo `/Users/kana/develop/reellove` (add it as an additional directory). Nothing in it is modified.
+2. Give the session read access to the reference repo `<REFERENCE_REPO>` (add it as an additional directory). Nothing in it is modified.
 3. Copy this plan and the spec into `<NEW_REPO>/docs/` (`cp` both files; paths above are the originals) and commit them in Task 1.
 4. Execute with `superpowers:subagent-driven-development` or `superpowers:executing-plans`. Tasks 1-16 run locally; Task 17 needs the owner's authorization for remote operations.
 
