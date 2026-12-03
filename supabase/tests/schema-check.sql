@@ -223,9 +223,10 @@ begin
   v_report := v_report || case when v_n = 5 then E'PASS: own-row select policies on five user tables\n'
     else 'FAIL: own-row select policies count ' || v_n || E'\n' end;
   select exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'user_memories'
-                  and cmd = 'UPDATE') into v_ok;
-  v_report := v_report || case when v_ok then E'PASS: user_memories own update (forget) policy\n'
-    else E'FAIL: user_memories update policy missing\n' end;
+                  and cmd in ('UPDATE', 'ALL')) into v_ok;
+  v_report := v_report || case when not v_ok
+    then E'PASS: user_memories has no client update policy (forget_memory RPC only)\n'
+    else E'FAIL: user_memories has a client update policy\n' end;
 
   -- user_memories embedding
   select format_type(a.atttypid, a.atttypmod) into v_txt from pg_attribute a

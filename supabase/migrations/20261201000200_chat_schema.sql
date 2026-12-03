@@ -236,9 +236,9 @@ create policy "own relationship state" on public.relationship_states
   for select using (auth.uid() = user_id);
 create policy "own memories" on public.user_memories
   for select using (auth.uid() = user_id and deleted_at is null);
--- Soft-forget: the user may update their own rows.
-create policy "forget own memories" on public.user_memories
-  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- No client update policy: forgetting goes through forget_memory() (security
+-- definer, sets deleted_at only). A row-level update policy would let the
+-- owner rewrite content, embedding, importance or undo a forget.
 
 -- ------------------------------------------------------------------- bucket
 
