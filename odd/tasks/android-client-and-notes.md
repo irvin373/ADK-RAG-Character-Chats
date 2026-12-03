@@ -18,8 +18,8 @@ Branch: `feat/android-client-and-notes`. Runners: `npm run test:deno`, `npm run 
 | T3 | S1, S6 | `backend-verifier` (swarm `inherit`) | done | `566612f` verified |
 | T4 | S3 | `android-chat-ui` (swarm `share`) | done | `8bfbaf0e` |
 | T5 | S4 | `android-home-ui` (swarm `share`) | done | `39fc273a` |
-| T6 | S5 | `android-integrator` (swarm `share`) | in_progress | - |
-| T7 | S6 | `android-verifier` (swarm `inherit`) | pending | - |
+| T6 | S5 | `android-integrator` (swarm `share`) | done | `e92145c` |
+| T7 | S6 | `android-verifier` (swarm `inherit`) | in_progress | - |
 
 ## Log
 - L1 (2026-12-03): User requests verbatim:
