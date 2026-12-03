@@ -81,3 +81,8 @@ export function validateTurnRequest(
     },
   };
 }
+
+/** Maps a begin_chat_turn error message to the client error code (HTTP 429). */
+export function beginTurnErrorCode(message: string): 'daily_chat_limit_reached' | 'turn_failed' {
+  return message.includes('daily_chat_limit') ? 'daily_chat_limit_reached' : 'turn_failed';
+}
