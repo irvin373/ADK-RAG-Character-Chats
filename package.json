@@ -1,0 +1,9 @@
+{
+  "name": "adk-rag-character-chats",
+  "private": true,
+  "scripts": {
+    "test:sql": "bash scripts/run-sql-checks.sh",
+    "test:deno": "deno test supabase/functions",
+    "test:scripts": "node --test scripts"
+  }
+}
