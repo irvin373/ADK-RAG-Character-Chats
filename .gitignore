@@ -163,3 +163,18 @@ supabase/.temp
 node_modules
 .superpowers/
 .atl/
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.iml
+android/.gradle/
+android/build/
+android/*/build/
+android/.idea/
+android/local.properties
+local.properties
+.cxx/
