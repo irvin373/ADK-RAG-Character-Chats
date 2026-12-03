@@ -82,7 +82,9 @@ export function validateTurnRequest(
   };
 }
 
-/** Maps a begin_chat_turn error message to the client error code (HTTP 429). */
-export function beginTurnErrorCode(message: string): 'daily_chat_limit_reached' | 'turn_failed' {
-  return message.includes('daily_chat_limit') ? 'daily_chat_limit_reached' : 'turn_failed';
+/** Maps a begin_chat_turn error message to the client response. */
+export function beginTurnErrorCode(message: string): { status: number; error: string } {
+  if (message.includes('daily_chat_limit')) return { status: 429, error: 'daily_chat_limit_reached' };
+  if (message.includes('session_not_found')) return { status: 404, error: 'session_not_found' };
+  return { status: 429, error: 'turn_failed' };
 }

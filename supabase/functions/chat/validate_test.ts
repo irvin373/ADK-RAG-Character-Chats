@@ -110,10 +110,13 @@ Deno.test('any dot segment, null byte refused; %2e%2e is a literal file name', (
 Deno.test('sse formats an event', () => {
   assertEquals(sse('mood', { mood: 'x' }), 'event: mood\ndata: {"mood":"x"}\n\n');
 });
-Deno.test('begin_chat_turn errors: daily cap maps to daily_chat_limit_reached, anything else to turn_failed', () => {
-  assertEquals(beginTurnErrorCode('daily_chat_limit_reached'), 'daily_chat_limit_reached');
-  assertEquals(beginTurnErrorCode('ERROR: daily_chat_limit_reached (P0001)'), 'daily_chat_limit_reached');
-  assertEquals(beginTurnErrorCode('session_not_found'), 'turn_failed');
-  assertEquals(beginTurnErrorCode('insufficient_coins'), 'turn_failed');
-  assertEquals(beginTurnErrorCode(''), 'turn_failed');
+Deno.test('begin_chat_turn errors: cap 429, session_not_found 404, anything else 429 turn_failed', () => {
+  const cap = { status: 429, error: 'daily_chat_limit_reached' };
+  assertEquals(beginTurnErrorCode('daily_chat_limit_reached'), cap);
+  assertEquals(beginTurnErrorCode('ERROR: daily_chat_limit_reached (P0001)'), cap);
+  assertEquals(beginTurnErrorCode('session_not_found'), { status: 404, error: 'session_not_found' });
+  const other = { status: 429, error: 'turn_failed' };
+  assertEquals(beginTurnErrorCode('not_authenticated'), other);
+  assertEquals(beginTurnErrorCode('insufficient_coins'), other);
+  assertEquals(beginTurnErrorCode(''), other);
 });

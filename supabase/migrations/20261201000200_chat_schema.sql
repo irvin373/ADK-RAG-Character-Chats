@@ -131,6 +131,10 @@ create table public.chat_messages (
 );
 
 create index chat_messages_session_idx on public.chat_messages (session_id, created_at);
+-- At most one user and one assistant message per turn, so a replayed or
+-- concurrent attempt cannot store either twice. Full (not partial) so the
+-- chat function can upsert on it; rows with a null turn_id stay distinct.
+create unique index chat_messages_turn_role_key on public.chat_messages (turn_id, role);
 
 -- ----------------------------------------------------------------- memories
 
