@@ -15,6 +15,7 @@ declare
   v_user uuid := '33333333-3333-3333-3333-333333333333';
   v_other uuid := '44444444-4444-4444-4444-444444444444';
   v_s1 uuid; v_s2 uuid; v_s3 uuid; v_ens uuid; v_oth_s uuid;
+  v_scen_other uuid; v_scen_off uuid; v_scen_on uuid;
   v_n integer; v_n2 integer;
   v_t timestamptz;
   v_err text; v_state text;
@@ -92,6 +93,68 @@ begin
   end;
   perform set_config('role', 'postgres', true);
   update public.story_versions set status = 'approved' where id = v_version;
+  perform set_config('role', 'authenticated', true);
+
+  -- 06b: a scenario belonging to another character is refused.
+  perform set_config('role', 'postgres', true);
+  insert into public.chat_scenarios (version_id, character_id, slug, title, active)
+  values (v_version, v_char2, '__sess_scen_other__', 'Other Scenario', true)
+  returning id into v_scen_other;
+  insert into public.chat_scenarios (version_id, character_id, slug, title, active)
+  values (v_version, v_char, '__sess_scen_off__', 'Inactive Scenario', false)
+  returning id into v_scen_off;
+  insert into public.chat_scenarios (version_id, character_id, slug, title, active)
+  values (v_version, v_char, '__sess_scen_on__', 'Live Scenario', true)
+  returning id into v_scen_on;
+  perform set_config('role', 'authenticated', true);
+  begin
+    perform public.start_chat_session(v_char, v_scen_other);
+    v_report := v_report || E'FAIL: started a session with another character''s scenario\n';
+  exception when others then
+    get stacked diagnostics v_err = message_text;
+    v_report := v_report || case when v_err = 'scenario_not_found'
+      then E'PASS: a mismatched scenario raises scenario_not_found\n'
+      else format(E'FAIL: wrong error %s\n', v_err) end;
+  end;
+  begin
+    perform public.start_chat_session(v_char, v_scen_off);
+    v_report := v_report || E'FAIL: started a session with an inactive scenario\n';
+  exception when others then
+    get stacked diagnostics v_err = message_text;
+    v_report := v_report || case when v_err = 'scenario_not_found'
+      then E'PASS: an inactive scenario raises scenario_not_found\n'
+      else format(E'FAIL: wrong error %s\n', v_err) end;
+  end;
+  v_ens := public.start_chat_session(v_char, v_scen_on);
+  select scenario_id into v_ens from public.chat_sessions where id = v_ens;
+  v_report := v_report || case when v_ens = v_scen_on
+    then E'PASS: the character''s own active scenario starts a session\n'
+    else format(E'FAIL: own scenario session has scenario %s\n', v_ens) end;
+
+  -- 06c: an inactive character is refused.
+  perform set_config('role', 'postgres', true);
+  update public.characters set active = false where id = v_char2;
+  perform set_config('role', 'authenticated', true);
+  begin
+    perform public.start_chat_session(v_char2);
+    v_report := v_report || E'FAIL: started a session with an inactive character\n';
+  exception when others then
+    get stacked diagnostics v_err = message_text;
+    v_report := v_report || case when v_err = 'character_not_found'
+      then E'PASS: an inactive character raises character_not_found\n'
+      else format(E'FAIL: wrong error %s\n', v_err) end;
+  end;
+  begin
+    perform public.start_chat_session(gen_random_uuid());
+    v_report := v_report || E'FAIL: started a session with an unknown character\n';
+  exception when others then
+    get stacked diagnostics v_err = message_text;
+    v_report := v_report || case when v_err = 'character_not_found'
+      then E'PASS: an unknown character raises character_not_found\n'
+      else format(E'FAIL: wrong error %s\n', v_err) end;
+  end;
+  perform set_config('role', 'postgres', true);
+  update public.characters set active = true where id = v_char2;
   perform set_config('role', 'authenticated', true);
 
   -- 07: ensure_chat_session is refused for authenticated and anon.
