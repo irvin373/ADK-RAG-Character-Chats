@@ -51,7 +51,9 @@ begin
     return;
   end if;
 
+  -- Fail closed: a missing config row means a cap of 0, not no cap.
   select c.max_turns_per_day into v_max from public.chat_config c where c.id;
+  v_max := coalesce(v_max, 0);
 
   select count(*) into v_used
     from public.chat_turns t
@@ -90,7 +92,9 @@ end;
 $$;
 
 -- Marks a turn whose reply never arrived as failed. One-way and idempotent:
--- only a pending turn owned by the caller moves; returns whether it did.
+-- only a pending turn moves; returns whether it did. Service role only (the
+-- chat edge function calls it with its admin client): a client able to fail
+-- its own pending turns could free cap slots at will.
 create or replace function public.fail_chat_turn(p_turn_id uuid, p_error_code text)
 returns boolean
 language plpgsql
@@ -98,25 +102,20 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_uid uuid := auth.uid();
   v_rows integer;
 begin
-  if v_uid is null then
-    raise exception 'not_authenticated';
-  end if;
-
   update public.chat_turns
      set status = 'failed',
-         error_code = p_error_code,
+         error_code = left(p_error_code, 200),
          settled_at = now()
-   where id = p_turn_id and user_id = v_uid and status = 'pending';
+   where id = p_turn_id and status = 'pending';
   get diagnostics v_rows = row_count;
   return v_rows > 0;
 end;
 $$;
 
--- Clients may call these; they read auth.uid() themselves.
+-- begin_chat_turn: clients (reads auth.uid()). fail_chat_turn: service role.
 revoke all on function public.begin_chat_turn(uuid, text) from public, anon, authenticated;
 revoke all on function public.fail_chat_turn(uuid, text) from public, anon, authenticated;
 grant execute on function public.begin_chat_turn(uuid, text) to authenticated;
-grant execute on function public.fail_chat_turn(uuid, text) to authenticated;
+grant execute on function public.fail_chat_turn(uuid, text) to service_role;
