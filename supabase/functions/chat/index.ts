@@ -360,6 +360,7 @@ Deno.serve(async (req) => {
             p_model: CHAT_MODEL,
             p_finish_reason: lastFinishReason.value || null,
             p_latency_ms: Date.now() - startedAt,
+            p_user_id: user.id,
           });
 
           if (!full.trim()) throw new Error('empty_completion');
