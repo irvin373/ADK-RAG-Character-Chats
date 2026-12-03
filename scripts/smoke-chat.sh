@@ -5,7 +5,9 @@
 #      and SESSION_ID or CHARACTER_ID (optional SCENARIO_ID).
 # The daily cap counts the user's turns for the UTC day, so the over-cap step
 # sets max_turns_per_day to the number of turns already used today. The
-# original value is always restored by the EXIT trap. Keys are never printed.
+# original value is always restored by a trap. Keys are never printed.
+# WARNING: chat_config is global; during the over-cap step every user in the
+# project is capped. Never run against production with real traffic.
 set -euo pipefail
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -50,9 +52,13 @@ cleanup() {
   exit "$rc"
 }
 trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
 ORIGINAL_CAP=$(svc GET "chat_config?select=max_turns_per_day" -f | jq -r '.[0].max_turns_per_day // empty')
 [ -n "$ORIGINAL_CAP" ] || fail "could not read chat_config"
+[ "$ORIGINAL_CAP" -ge 1 ] || fail "max_turns_per_day is $ORIGINAL_CAP (<1); a previous run may have failed to restore it. Fix it manually (default 100) and retry"
 
 # --- session
 if [ -z "${SESSION_ID:-}" ]; then
@@ -91,10 +97,11 @@ last=$(events | tail -n1)
 [ "$(events | grep -c '^segment_delta$')" -ge 1 ] || fail "no segment_delta event"
 [ "$(events | grep -c '^turn_started$')" = 1 ] || fail "expected exactly one turn_started"
 [ "$(events | grep -c '^turn_completed$')" = 1 ] || fail "expected exactly one turn_completed"
-# everything between must be segment_delta, with at most one mood after the deltas
+# between them: segment_delta events and at most one mood, after the first delta
 bad=$(events | sed '1d;$d' | grep -v -E '^(segment_delta|mood)$' || true)
 [ -z "$bad" ] || fail "unexpected events: $bad"
 [ "$(events | grep -c '^mood$')" -le 1 ] || fail "more than one mood event"
+[ "$(events | sed -n '2p')" = segment_delta ] || fail "second event is not segment_delta (mood before any delta?)"
 echo "PASS event order"
 
 # --- 2. replay creates no second assistant message

@@ -26,7 +26,7 @@ Prerequisites: Supabase CLI, `psql`, `curl`, the project's database password, an
 2. Set the edge-function secret and deploy the functions.
 
    ```sh
-   supabase secrets set GEMINI_API_KEY=<gemini-api-key>
+   supabase secrets set --env-file <path-to-env-file>   # file contains GEMINI_API_KEY=<gemini-api-key>; keeps the key out of shell history
    supabase functions deploy chat chat-image delete-account embed-canon
    ```
 
@@ -37,6 +37,8 @@ Prerequisites: Supabase CLI, `psql`, `curl`, the project's database password, an
    psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/seed/canon-hbth.sql
    ```
 
+   If the direct database host is IPv6-only and unreachable from your network, use the pooler connection string from the dashboard (Connect) instead.
+
 4. Embed the canon chunks. Call `embed-canon` with the service-role key until the response reports `remaining: 0`:
 
    ```sh
@@ -46,7 +48,7 @@ Prerequisites: Supabase CLI, `psql`, `curl`, the project's database password, an
 
    The response is `{ embedded, remaining, failures }`. Rows that fail permanently are listed in `failures`; if more than 500 fail permanently, later rows starve behind them, so fix the cause and clear them before continuing.
 
-5. Probe retrieval (AC3). The probe runs `search_canon` with and without an embedding and must return hits in both cases:
+5. Probe retrieval (AC3). The probe runs `search_canon` twice, once with the query embedding and once with a null embedding (keyword-only), and returns `{ with_embedding, keyword_only, embed_error }`. AC3 passes when both lists have hits:
 
    ```sh
    curl -sS -G "https://<project-ref>.supabase.co/functions/v1/embed-canon" \
@@ -78,3 +80,5 @@ TEST_USER_JWT=... CHARACTER_ID=<character-uuid> bash scripts/smoke-chat.sh
 ```
 
 It asserts: events arrive in order `turn_started`, one or more `segment_delta`, optional `mood`, `turn_completed`; replaying the same `client_turn_id` creates no second assistant message; and a turn over the daily cap returns HTTP 429 `daily_chat_limit_reached`. The cap counts the user's turns for the current UTC day, so the script counts the turns already used today and sets `chat_config.max_turns_per_day` to that count (not a fixed 2) before sending the over-cap turn. The original value is restored by an exit trap even when an assertion fails. Run it against a test user, not a real one.
+
+**Warning:** `chat_config` is global. While the over-cap step runs, every user in that project is capped. Never run this against production with real traffic. The script refuses to start if the current cap is below 1 (a previous failed restore); fix the cap manually first.
