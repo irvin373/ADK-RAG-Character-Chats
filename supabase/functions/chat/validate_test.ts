@@ -1,5 +1,5 @@
 import { assertEquals } from 'jsr:@std/assert@1';
-import { validateTurnRequest } from './validate.ts';
+import { beginTurnErrorCode, validateTurnRequest } from './validate.ts';
 import { sse } from './sse.ts';
 
 const U = '11111111-1111-1111-1111-111111111111';
@@ -109,4 +109,11 @@ Deno.test('any dot segment, null byte refused; %2e%2e is a literal file name', (
 });
 Deno.test('sse formats an event', () => {
   assertEquals(sse('mood', { mood: 'x' }), 'event: mood\ndata: {"mood":"x"}\n\n');
+});
+Deno.test('begin_chat_turn errors: daily cap maps to daily_chat_limit_reached, anything else to turn_failed', () => {
+  assertEquals(beginTurnErrorCode('daily_chat_limit_reached'), 'daily_chat_limit_reached');
+  assertEquals(beginTurnErrorCode('ERROR: daily_chat_limit_reached (P0001)'), 'daily_chat_limit_reached');
+  assertEquals(beginTurnErrorCode('session_not_found'), 'turn_failed');
+  assertEquals(beginTurnErrorCode('insufficient_coins'), 'turn_failed');
+  assertEquals(beginTurnErrorCode(''), 'turn_failed');
 });
