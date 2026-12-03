@@ -29,6 +29,23 @@ begin
     raise exception 'not_authenticated';
   end if;
 
+  -- Only a live character, and only one of its own live scenarios: a client
+  -- must not open a thread with a retired character or graft another
+  -- character's scenario onto this one.
+  if not exists (select 1 from public.characters c
+                  where c.id = p_character_id and c.active) then
+    raise exception 'character_not_found';
+  end if;
+
+  if p_scenario_id is not null and not exists (
+    select 1 from public.chat_scenarios s
+     where s.id = p_scenario_id
+       and s.character_id = p_character_id
+       and s.active
+  ) then
+    raise exception 'scenario_not_found';
+  end if;
+
   select sv.id into v_version
     from public.story_versions sv
     join public.characters c on c.story_id = sv.story_id
