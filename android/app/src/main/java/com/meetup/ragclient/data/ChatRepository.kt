@@ -27,10 +27,12 @@ import com.meetup.ragclient.domain.model.ThreadCacheState
 import com.meetup.ragclient.domain.model.UploadedImage
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.postgrest
+import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
 import io.github.jan.supabase.postgrest.rpc
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -71,7 +73,7 @@ interface ChatRepository {
 }
 
 @Serializable
-private data class ChatMessageRowDto(
+internal data class ChatMessageRowDto(
     val id: String,
     @SerialName("session_id") val sessionId: String,
     @SerialName("turn_id") val turnId: String? = null,
@@ -83,6 +85,11 @@ private data class ChatMessageRowDto(
     @SerialName("attachment_height") val attachmentHeight: Int? = null,
     @SerialName("note_quote") val noteQuote: String? = null,
     @SerialName("created_at") val createdAt: Instant,
+)
+
+@Serializable
+private data class SessionReadMeta(
+    @SerialName("last_read_at") val lastReadAt: Instant? = null,
 )
 
 @Serializable
@@ -137,6 +144,79 @@ internal fun stripPartialMoodTag(raw: String): String {
     }
 }
 
+/**
+ * Reconciles fetched DB [rows] with [currentMessages] while preserving stable client keys (V2):
+ * 1. Matches existing confirmed messages by [ChatMessage.serverId].
+ * 2. Matches unlinked local user messages against DB rows by tracked server [ChatMessageRowDto.turnId]
+ *    or, if `turn_started` was not yet observed, by matching user payload within a 30s clock skew window.
+ * 3. Keeps any remaining pending local bubbles not yet persisted in [rows].
+ */
+internal fun reconcileThreadMessages(
+    currentMessages: List<ChatMessage>,
+    rows: List<ChatMessageRowDto>,
+    trackedTurnIds: Map<String, String> = emptyMap(),
+): List<ChatMessage> {
+    val existingKeyByServerId = currentMessages
+        .mapNotNull { msg -> msg.serverId?.let { id -> id to msg.key } }
+        .toMap()
+
+    val preservedKeyByRowId = mutableMapOf<String, String>()
+    val claimedRowIds = mutableSetOf<String>()
+    val matchedLocalKeys = mutableSetOf<String>()
+
+    for (dto in rows) {
+        val existingKey = existingKeyByServerId[dto.id] ?: continue
+        preservedKeyByRowId[dto.id] = existingKey
+        claimedRowIds.add(dto.id)
+        matchedLocalKeys.add(existingKey)
+    }
+
+    val unlinkedLocalUsers = currentMessages.filter { msg ->
+        msg.serverId == null && msg.role == MessageRole.USER && msg.key !in matchedLocalKeys
+    }
+
+    for (local in unlinkedLocalUsers) {
+        val trackedTurnId = trackedTurnIds[local.key] ?: continue
+        val matchedRow = rows.firstOrNull { dto ->
+            dto.id !in claimedRowIds &&
+                dto.role == MessageRole.USER &&
+                dto.turnId == trackedTurnId
+        } ?: continue
+        preservedKeyByRowId[matchedRow.id] = local.key
+        claimedRowIds.add(matchedRow.id)
+        matchedLocalKeys.add(local.key)
+    }
+
+    for (local in unlinkedLocalUsers) {
+        if (local.key in matchedLocalKeys) continue
+        val trackedTurnId = trackedTurnIds[local.key]
+        val matchedRow = rows.firstOrNull { dto ->
+            dto.id !in claimedRowIds &&
+                dto.role == MessageRole.USER &&
+                (trackedTurnId == null || dto.turnId == null || dto.turnId == trackedTurnId) &&
+                dto.rawText == local.rawText &&
+                dto.noteQuote == local.noteQuote &&
+                dto.attachmentPath == local.attachmentPath &&
+                dto.createdAt >= local.createdAt - 30.seconds
+        } ?: continue
+        preservedKeyByRowId[matchedRow.id] = local.key
+        claimedRowIds.add(matchedRow.id)
+        matchedLocalKeys.add(local.key)
+    }
+
+    val loaded = rows.map { dto ->
+        dto.toDomain(preservedKey = preservedKeyByRowId[dto.id])
+    }
+
+    val pendingLocals = currentMessages.filter { pending ->
+        pending.isPending &&
+            pending.key !in matchedLocalKeys &&
+            (pending.serverId == null || loaded.none { it.serverId == pending.serverId })
+    }
+
+    return loaded + pendingLocals
+}
+
 class SupabaseChatRepository(
     private val supabase: SupabaseClient,
     private val authRepository: AuthRepository,
@@ -148,6 +228,7 @@ class SupabaseChatRepository(
         _conversationsState.asStateFlow()
 
     private val threadFlows = ConcurrentHashMap<String, MutableStateFlow<ThreadCacheState>>()
+    private val sessionTurnIds = ConcurrentHashMap<String, ConcurrentHashMap<String, String>>()
 
     private fun threadFlow(sessionId: String): MutableStateFlow<ThreadCacheState> =
         threadFlows.computeIfAbsent(sessionId) {
@@ -208,8 +289,8 @@ class SupabaseChatRepository(
     ): Result<Unit> = runCatching {
         val stateFlow = threadFlow(sessionId)
         val snapshot = stateFlow.value
-        // V4: background refresh must not run mid-turn.
-        if (snapshot.isStreaming && !forceRefresh) {
+        // V4: background/resume refresh must never run mid-turn.
+        if (snapshot.isStreaming) {
             return@runCatching
         }
 
@@ -224,6 +305,13 @@ class SupabaseChatRepository(
                 }
                 .decodeSingleOrNull<ChatSession>()
 
+            val readMeta = supabase.postgrest.from("chat_sessions")
+                .select(Columns.list("last_read_at")) {
+                    filter { eq("id", sessionId) }
+                    limit(1)
+                }
+                .decodeSingleOrNull<SessionReadMeta>()
+
             val rows = supabase.postgrest.from("chat_messages")
                 .select {
                     filter { eq("session_id", sessionId) }
@@ -231,30 +319,31 @@ class SupabaseChatRepository(
                 }
                 .decodeList<ChatMessageRowDto>()
 
+            val trackedTurnIds = sessionTurnIds[sessionId]?.toMap().orEmpty()
             stateFlow.update { current ->
                 // Re-check V4 if streaming started while network fetch was in flight.
-                if (current.isStreaming && !forceRefresh) {
-                    current.copy(isRefreshing = false)
-                } else {
-                    val existingKeyByServerId = current.messages
-                        .mapNotNull { msg -> msg.serverId?.let { id -> id to msg.key } }
-                        .toMap()
-                    val loaded = rows.map { dto ->
-                        dto.toDomain(preservedKey = existingKeyByServerId[dto.id])
-                    }
-                    // Preserve any active pending user bubble not yet visible in DB.
-                    val pendingLocals = current.messages.filter { pending ->
-                        pending.isPending && loaded.none { it.serverId == pending.serverId && pending.serverId != null }
-                    }
-                    current.copy(
-                        session = session ?: current.session,
-                        messages = loaded + pendingLocals,
-                        isLoaded = true,
-                        isRefreshing = false,
-                        currentMood = session?.mood ?: current.currentMood,
-                    )
+                if (current.isStreaming) {
+                    return@update current.copy(isRefreshing = false)
                 }
+                val mergedSession = (session ?: current.session)?.let { base ->
+                    base.copy(lastReadAt = readMeta?.lastReadAt ?: current.session?.lastReadAt)
+                }
+                current.copy(
+                    session = mergedSession,
+                    messages = reconcileThreadMessages(
+                        currentMessages = current.messages,
+                        rows = rows,
+                        trackedTurnIds = trackedTurnIds,
+                    ),
+                    isLoaded = true,
+                    isRefreshing = false,
+                    currentMood = mergedSession?.mood ?: current.currentMood,
+                )
             }
+            val linkedKeys = stateFlow.value.messages
+                .filter { it.serverId != null }
+                .mapTo(mutableSetOf()) { it.key }
+            sessionTurnIds[sessionId]?.keys?.removeAll(linkedKeys)
         } catch (e: Throwable) {
             stateFlow.update { it.copy(isRefreshing = false, error = e.toChatError()) }
             throw e
@@ -306,6 +395,7 @@ class SupabaseChatRepository(
             removeConversationOnDelete(state, sessionId)
         }
         threadFlows.remove(sessionId)
+        sessionTurnIds.remove(sessionId)
         Unit
     }
 
@@ -458,7 +548,12 @@ class SupabaseChatRepository(
                     terminalFailure = item.error
                 }
                 is SseStreamItem.Event -> when (val event = item.event) {
-                    is ChatSseEvent.TurnStarted -> Unit
+                    is ChatSseEvent.TurnStarted -> {
+                        if (optimisticUser != null) {
+                            sessionTurnIds
+                                .computeIfAbsent(sessionId) { ConcurrentHashMap() }[optimisticUser.key] = event.turnId
+                        }
+                    }
                     is ChatSseEvent.SegmentDelta -> {
                         rawAccumulated += event.text
                         val cleanedPreview = stripPartialMoodTag(rawAccumulated)

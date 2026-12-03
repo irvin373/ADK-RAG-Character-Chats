@@ -119,9 +119,11 @@ class SupabaseNotesRepository(
             parameters = PostMyNoteParams(body = normalized),
         ).decodeAs<String>()
 
-        // Refresh local my_note state immediately, then trigger character replies (best-effort).
+        // Refresh local my_note state immediately, trigger character replies (best-effort),
+        // then refresh again so myNote.answered reflects note-responses right away.
         runCatching { fetchMyNote() }
         runCatching { triggerNoteResponses(noteId) }
+        runCatching { fetchMyNote() }
         noteId
     }
 
