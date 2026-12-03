@@ -13,6 +13,10 @@ import com.meetup.ragclient.data.SupabaseChatRepository
 import com.meetup.ragclient.data.SupabaseNotesRepository
 import com.meetup.ragclient.data.ThemePreferencesRepository
 import com.meetup.ragclient.domain.logic.SseParser
+import com.meetup.ragclient.ui.account.AccountViewModel
+import com.meetup.ragclient.ui.auth.SignInViewModel
+import com.meetup.ragclient.ui.chat.ChatViewModel
+import com.meetup.ragclient.ui.chats.ChatsViewModel
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.createSupabaseClient
@@ -24,9 +28,18 @@ import java.util.concurrent.TimeUnit
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
-/** Koin dependency module registering core JSON, HTTP, Supabase, and repository bindings. */
+/** Navigation/DI parameter wrapper for [ChatViewModel] to avoid Koin positional null-param bugs. */
+data class ChatRouteParams(
+    val characterId: String,
+    val sessionId: String? = null,
+    val noteQuote: String? = null,
+)
+
+/** Koin dependency module registering JSON, HTTP, Supabase, repository, and ViewModel bindings. */
 val appModule = module {
     single<Json> { SseParser.defaultJson }
 
@@ -106,5 +119,12 @@ val appModule = module {
 
     single<ThemePreferencesRepository> {
         DataStoreThemePreferencesRepository(context = androidContext())
+    }
+
+    viewModelOf(::SignInViewModel)
+    viewModelOf(::ChatsViewModel)
+    viewModelOf(::AccountViewModel)
+    viewModel { (p: ChatRouteParams) ->
+        ChatViewModel(get(), get(), get(), p.characterId, p.sessionId, p.noteQuote)
     }
 }
