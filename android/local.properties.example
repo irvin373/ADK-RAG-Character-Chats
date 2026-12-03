@@ -1,0 +1,7 @@
+# Copy this file to local.properties for local development.
+# Never commit local.properties or real secrets.
+# sdk.dir=/Users/yourname/Library/Android/sdk
+
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_ANON_KEY=your-supabase-anon-key
+GOOGLE_WEB_CLIENT_ID=your-google-web-client-id.apps.googleusercontent.com
