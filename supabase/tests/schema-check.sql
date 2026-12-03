@@ -95,8 +95,8 @@ begin
   v_report := v_report || case when v_n = 0 then E'PASS: canon tables have no client policy\n'
     else 'FAIL: ' || v_n || E' unexpected policy(ies) on canon tables\n' end;
   select exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'characters'
-                  and cmd = 'SELECT' and qual = 'true') into v_ok;
-  v_report := v_report || case when v_ok then E'PASS: characters has unconditional public select policy\n'
+                  and cmd = 'SELECT' and qual = 'active') into v_ok;
+  v_report := v_report || case when v_ok then E'PASS: characters has public select policy on active\n'
     else E'FAIL: characters public select policy missing\n' end;
   select count(*) into v_n from pg_policies where schemaname = 'public' and tablename = 'characters'
      and cmd <> 'SELECT';
