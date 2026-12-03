@@ -77,6 +77,7 @@ begin
       from eligible e
      where v_use_kw
        and e.search_tsv operator(pg_catalog.@@) v_tq
+     order by pg_catalog.ts_rank(e.search_tsv, v_tq) desc
      limit greatest(p_limit * 4, 40)
   ),
   fused as (
