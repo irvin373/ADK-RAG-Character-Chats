@@ -1,0 +1,72 @@
+{
+  "id": "E01_S02",
+  "episode": 1,
+  "scene": 2,
+  "title": "CASTLE CORRIDOR: THE CATCH & THE ICE",
+  "summary": "Vikar finds Agon with a duke's daughter in corridor; Vikar suppresses jealousy",
+  "participants": [
+    "VIKAR"
+  ],
+  "location": "CASTLE CORRIDOR: THE CATCH & THE ICE",
+  "chronology_order": 2,
+  "unlock_episode": 1,
+  "source_spans": [
+    {
+      "episode": 1,
+      "scene": 2,
+      "paragraph_start": 13,
+      "paragraph_end": 22,
+      "text_hash": "5564f042c7acd7740e81b1c306ca789acf593355d6eca11a0f9187d58f902a34"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 19,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": "voice icy, stripped of all emotion",
+      "quote_text": "Your Highness."
+    },
+    {
+      "paragraph": 21,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Your father is about to tear the Throne Hall apart. If you give a damn about your royal dignity, I suggest you get back there now."
+    }
+  ],
+  "narration": [
+    {
+      "paragraph": 14,
+      "text": "The quiet wing of the castle is eerily hollow. Vikar paces swiftly, his brow furrowed in irritation. Agon’s chambers? Empty. The courtyard fountain? Empty. The Royal Library? Don't even bother—there's no way Agon would step foot in the most boring place in the realm."
+    },
+    {
+      "paragraph": 15,
+      "text": "Just as Vikar turns to head back, a familiar, carefree laugh echoes from around the corner. Vikar stops dead in his tracks. His breath hitches."
+    },
+    {
+      "paragraph": 16,
+      "text": "He presses himself against the carved pillar and peers into the shadow of the corridor— Agon has a young, stunning duke’s daughter pinned gently against the stonework. Her hands rest boldly against the unbuttoned collar of his shirt, her red lips pressed close to his ear, whispering something scandalous. Agon chuckles, a picture of effortless charm that cuts right through Vikar like a blade."
+    },
+    {
+      "paragraph": 17,
+      "text": "The color drains from Vikar’s face. For a fleeting second, raw, venomous jealousy grips his throat."
+    },
+    {
+      "paragraph": 18,
+      "text": "In the next breath, Vikar crushes the emotion back down. He marches over, his boots striking the flagstones with sharp, echoing cracks."
+    },
+    {
+      "paragraph": 20,
+      "text": "Agon’s head snaps up, eyes still gleam with residual amusement. The duke's daughter recoils in panic, scrambling to smooth down her gown."
+    },
+    {
+      "paragraph": 22,
+      "text": "Without waiting for a response, Vikar turns on his heel and strides away. Agon hitches his cloak, letting out a soft hum, and strolls after him."
+    }
+  ],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

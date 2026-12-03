@@ -1,0 +1,47 @@
+{
+  "id": "E02_S04",
+  "episode": 2,
+  "scene": 4,
+  "title": "THE MIDNIGHT ROSE",
+  "summary": "Enchanted red rose and apology arrive at Vikar's window, signed 'Yours, Agon'",
+  "participants": [],
+  "location": "THE MIDNIGHT ROSE",
+  "chronology_order": 8,
+  "unlock_episode": 2,
+  "source_spans": [
+    {
+      "episode": 2,
+      "scene": 4,
+      "paragraph_start": 101,
+      "paragraph_end": 106,
+      "text_hash": "f92ed9dc99eb923b689bb5f8d585f6e535b4d2c5bee557b69046287a120ea316"
+    }
+  ],
+  "dialogue": [],
+  "narration": [
+    {
+      "paragraph": 102,
+      "text": "Back in his bedroom, Vikar sits by the window, eyes red, consumed by self-loathing."
+    },
+    {
+      "paragraph": 103,
+      "text": "TAP. TAP. TAP."
+    },
+    {
+      "paragraph": 104,
+      "text": "Vikar opens the window. A deep red rose hovers in the night air, bathed in soft violet magic. It settles gently into his palm, its petals unfurling to reveal a tightly folded note."
+    },
+    {
+      "paragraph": 105,
+      "text": "Agon’s voice echoes softly through the room: 【To Vikar... I'm sorry.】 A beat. 【Yours, Agon.】"
+    },
+    {
+      "paragraph": 106,
+      "text": "Vikar’s breath hitches at the signature—Yours. He knows it's likely just a meaningless habit of noble etiquette. And yet, as he stares at the glowing rose in his hands, an reluctant, painful smile edges onto his lips."
+    }
+  ],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

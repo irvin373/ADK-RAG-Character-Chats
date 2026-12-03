@@ -1,0 +1,139 @@
+{
+  "id": "E04_S02",
+  "episode": 4,
+  "scene": 2,
+  "title": "OUT OF POCKET: THE BLUFF",
+  "summary": "Agon falsely claims secret intimacy with Vikar to derail marriage; Bradis and Argonus react",
+  "participants": [
+    "KING ARGONUS",
+    "AGON",
+    "BRADIS"
+  ],
+  "location": "OUT OF POCKET: THE BLUFF",
+  "chronology_order": 13,
+  "unlock_episode": 4,
+  "source_spans": [
+    {
+      "episode": 4,
+      "scene": 2,
+      "paragraph_start": 157,
+      "paragraph_end": 174,
+      "text_hash": "3f869dc4def7b8a0bcb558a26f67c011644f4f20dde81ef5a6e051ebbf27739d"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 159,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Excuse me?"
+    },
+    {
+      "paragraph": 160,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "You can't marry me off to Evelyn!"
+    },
+    {
+      "paragraph": 161,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "You seemed plenty comfortable wrapped around her in the hallway yesterday. What's your excuse now?!"
+    },
+    {
+      "paragraph": 163,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Because I’m already seeing someone!"
+    },
+    {
+      "paragraph": 164,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "You're what?!"
+    },
+    {
+      "paragraph": 165,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "I’m taken! We’ve been keeping it secret for months!"
+    },
+    {
+      "paragraph": 166,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Who?! What shameless woman convinced you to betray your station?!"
+    },
+    {
+      "paragraph": 168,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "—Vikar!"
+    },
+    {
+      "paragraph": 170,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": "looking straight at Bradis",
+      "quote_text": "Your son, Lord Bradis. Vikar Montebello. He’s fantastic in bed. Far better than any duke's daughter could ever dream of being!"
+    },
+    {
+      "paragraph": 171,
+      "speaker": "BRADIS",
+      "kind": "dialogue",
+      "parenthetical": "gasping for air, clutching his chest",
+      "quote_text": "YOU SANCTIMONIOUS FREAK! THAT IS MY SON!"
+    },
+    {
+      "paragraph": 172,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": "roaring, slamming his desk",
+      "quote_text": "AGON! You dare slander the Montebello house with such a foul lie just to get out of a wedding?!"
+    },
+    {
+      "paragraph": 173,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "You think I'm lying?! Call him in here right now! Ask him yourself if he's been in love with me for the past ten years!"
+    },
+    {
+      "paragraph": 174,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": "screaming to the guards outside",
+      "quote_text": "GUARDS! Drag Vikar Montebello to this study IMMEDIATELY!"
+    }
+  ],
+  "narration": [
+    {
+      "paragraph": 158,
+      "text": "The study goes dead quiet."
+    },
+    {
+      "paragraph": 162,
+      "text": "Agon’s mind races. He thinks of Vikar. No seeing anyone else. A reckless, utterly crazy impulse takes over his brain."
+    },
+    {
+      "paragraph": 167,
+      "text": "Agon takes a deep breath and drops a bomb that shakes the room to its foundation:"
+    },
+    {
+      "paragraph": 169,
+      "text": "Bradis turns pale as a sheet, staggering back. \"Wh-who?!\""
+    }
+  ],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

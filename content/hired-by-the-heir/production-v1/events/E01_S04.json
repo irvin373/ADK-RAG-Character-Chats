@@ -1,0 +1,83 @@
+{
+  "id": "E01_S04",
+  "episode": 1,
+  "scene": 4,
+  "title": "THE REVEAL: THE THRONE HALL",
+  "summary": "Argonus announces Royal Engagement Ball in three days; Agon must choose future queen",
+  "participants": [
+    "KING ARGONUS",
+    "VIKAR"
+  ],
+  "location": "THE REVEAL: THE THRONE HALL",
+  "chronology_order": 4,
+  "unlock_episode": 1,
+  "source_spans": [
+    {
+      "episode": 1,
+      "scene": 4,
+      "paragraph_start": 38,
+      "paragraph_end": 48,
+      "text_hash": "31fa39ae099abe83ec2f88cf09da54333a735258b7bea6567d78f1dea8d94d70"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 41,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Since my son has finally deigned to honor us with his presence..."
+    },
+    {
+      "paragraph": 43,
+      "speaker": "VIKAR",
+      "kind": "inner_monologue",
+      "parenthetical": null,
+      "quote_text": "Stand firm, Vikar. Don't let anyone see through you. It doesn't matter whose name the King calls out today. Clap, smile, and bow. Falling for the prince was never part of your sworn oath."
+    },
+    {
+      "paragraph": 44,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "I have summoned you all today to unveil the cornerstone of House Argonus’s future—"
+    },
+    {
+      "paragraph": 46,
+      "speaker": "KING ARGONUS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Three days from now, we shall hold a grand Royal Engagement Ball! Where Prince Agon shall choose the woman who will stand by his side—and reign as Queen of Ilaria!"
+    }
+  ],
+  "narration": [
+    {
+      "paragraph": 39,
+      "text": "The heavy double doors burst open with a booming thud. Hundreds of pairs of eyes snap toward them."
+    },
+    {
+      "paragraph": 40,
+      "text": "King Argonus rises slowly from his throne, his presence suffocating."
+    },
+    {
+      "paragraph": 42,
+      "text": "The King gestures coldly for Agon to step forward. Vikar fades back into the sea of nobles beside his father."
+    },
+    {
+      "paragraph": 45,
+      "text": "Up on the dais, Agon looks back through the crowd, searching desperately for Vikar. Vikar stands erect, face a composure of carved marble. Beneath his long velvet sleeves, his fists are clenched so tight his knuckles bleed white."
+    },
+    {
+      "paragraph": 47,
+      "text": "The hall erupts in thunderous applause and frantic murmurs. On stage, Agon’s face darkens into a terrifying storm."
+    },
+    {
+      "paragraph": 48,
+      "text": "Vikar forces his hands together, clapping mechanically with the crowd. Their eyes lock one last time across the hall before Vikar resolutely cuts his gaze away."
+    }
+  ],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

@@ -1,0 +1,111 @@
+{
+  "id": "E01_S03",
+  "episode": 1,
+  "scene": 3,
+  "title": "EN ROUTE TO THE THRONE HALL: RECKLESS TENSION",
+  "summary": "Agon follows Vikar; Vikar snaps and inadvertently reveals betrothal announcement",
+  "participants": [
+    "AGON",
+    "VIKAR"
+  ],
+  "location": "EN ROUTE TO THE THRONE HALL: RECKLESS TENSION",
+  "chronology_order": 3,
+  "unlock_episode": 1,
+  "source_spans": [
+    {
+      "episode": 1,
+      "scene": 3,
+      "paragraph_start": 23,
+      "paragraph_end": 37,
+      "text_hash": "087004e6061bf583cefab0483571a7c1eb02f3ec493a2656cfa665b8d7e16172"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 25,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "What’s the rush? Fire under your heels? ...Hey, slow down. It wasn't what it looked like back there."
+    },
+    {
+      "paragraph": 26,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": "eyes pinned ahead",
+      "quote_text": "I wasn't thinking anything, Your Highness. My head is full of the kingdom’s affairs. I hardly have time to ponder your hallway philosophies with noble ladies."
+    },
+    {
+      "paragraph": 27,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": "smirks, scanning Vikar’s profile",
+      "quote_text": "Oh, come off it. Look at you—lips pressed into a razor line, face darker than the castle dungeons. You’re telling me you’re not pissed?"
+    },
+    {
+      "paragraph": 28,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": "stops dead, wheeling on him",
+      "quote_text": "I always look pissed when I speak to you, Agon! Is that news to you?!"
+    },
+    {
+      "paragraph": 30,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": "hastening his steps",
+      "quote_text": "Alright, alright, truce! Nothing happened between us! Her heel got stuck in the floor tiles, I swear—"
+    },
+    {
+      "paragraph": 32,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": "voice low, laced with a dangerous tremor",
+      "quote_text": "Why on earth would I care, Agon?! You are the prince. I am your servant! My duty is to make sure you show up to these ceremonies intact. Whether you choose to spend your nights with a duke’s daughter or a stray cat on the street is none of my damn business!"
+    },
+    {
+      "paragraph": 34,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": "straightens his back, putting his shield back up",
+      "quote_text": "If I have to, my duty even extends to dragging you by your collar to your own betrothal announcement."
+    },
+    {
+      "paragraph": 36,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "...My what?"
+    }
+  ],
+  "narration": [
+    {
+      "paragraph": 24,
+      "text": "Agon catches up in a few long strides, matching Vikar’s brisk pace."
+    },
+    {
+      "paragraph": 29,
+      "text": "Agon blinks, caught off guard. Vikar snaps his gaze away and keeps walking."
+    },
+    {
+      "paragraph": 31,
+      "text": "Vikar spins around, grabbing Agon by the edge of his ornate cloak, pulling him in so close their breaths tangle in the narrow space between them."
+    },
+    {
+      "paragraph": 33,
+      "text": "The playful smirk melts completely off Agon’s face."
+    },
+    {
+      "paragraph": 35,
+      "text": "The heavy mahogany doors of the hall loom ahead. Agon freezes, the words sinking in."
+    },
+    {
+      "paragraph": 37,
+      "text": "Vikar’s hand halts on the iron handle. He realizes in an instant—Agon had no idea."
+    }
+  ],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}
