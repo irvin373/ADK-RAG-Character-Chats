@@ -64,7 +64,7 @@ data class ChatSession(
     @SerialName("mood_label") val moodLabel: String = "Feeling curious",
     @SerialName("mood_dot") val moodDot: String = "#34C759",
     @SerialName("last_read_at") val lastReadAt: Instant? = null,
-    @SerialName("created_at") val createdAt: Instant,
+    @SerialName("created_at") val createdAt: Instant? = null,
     @SerialName("updated_at") val updatedAt: Instant,
 )
 
