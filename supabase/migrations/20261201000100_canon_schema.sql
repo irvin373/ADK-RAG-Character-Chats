@@ -246,7 +246,8 @@ alter table public.world_lore enable row level security;
 alter table public.dialogue_examples enable row level security;
 alter table public.rag_chunks enable row level security;
 
--- Readable by anyone: the character picker is browsed by guests. Only active
--- (playable) characters are visible. No client write policy exists.
+-- Readable by anyone: the character picker is browsed by guests. Playability
+-- (characters.active) is a picker-query filter, not an RLS rule, so a deactivated
+-- character stays visible to existing sessions and notes. No client write policy.
 create policy "characters are public" on public.characters
-  for select using (active);
+  for select using (true);
