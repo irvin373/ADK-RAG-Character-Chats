@@ -425,3 +425,9 @@ verify_jwt = true
 
 [functions.embed-canon]
 verify_jwt = true
+
+[functions.post-notes]
+verify_jwt = true
+
+[functions.note-responses]
+verify_jwt = true
