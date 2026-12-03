@@ -15,10 +15,10 @@ Branch: `feat/android-client-and-notes`. Runners: `npm run test:deno`, `npm run 
 |---|---|---|---|---|
 | T1 | S1 | `notes-backend` (swarm `share`) | done | `566612f` |
 | T2 | S2 | `android-core` (swarm `share`) | done | `a456227` |
-| T3 | S1, S6 | `backend-verifier` (swarm `inherit`) | in_progress | - |
-| T4 | S3 | `android-chat-ui` (swarm `share`) | in_progress | - |
-| T5 | S4 | `android-home-ui` (swarm `share`) | in_progress | - |
-| T6 | S5 | `android-integrator` (swarm `share`) | pending | - |
+| T3 | S1, S6 | `backend-verifier` (swarm `inherit`) | done | `566612f` verified |
+| T4 | S3 | `android-chat-ui` (swarm `share`) | done | `8bfbaf0e` |
+| T5 | S4 | `android-home-ui` (swarm `share`) | done | `39fc273a` |
+| T6 | S5 | `android-integrator` (swarm `share`) | in_progress | - |
 | T7 | S6 | `android-verifier` (swarm `inherit`) | pending | - |
 
 ## Log
