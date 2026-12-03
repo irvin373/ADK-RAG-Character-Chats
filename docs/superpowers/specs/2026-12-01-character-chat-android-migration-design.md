@@ -1,11 +1,11 @@
 # Character chat: standalone Android app and Supabase backend (design)
 
 Status: draft for approval. Date: 2026-12-01.
-Reference implementation: this repository (ReelLove, Expo + Supabase), `main` branch. Every "source" path below is relative to it.
+Reference implementation: this repository (Expo + Supabase), `main` branch. Every "source" path below is relative to it.
 
 ## 1. Intent
 
-Move **only the conversational chat with story characters** (including character notes) out of ReelLove into a new, independent product:
+Move **only the conversational chat with story characters** (including character notes) out of the reference app into a new, independent product:
 
 - a **native Android app** (Kotlin, Jetpack Compose), and
 - its **own Supabase project** (new database, storage, edge functions, secrets).
@@ -16,7 +16,7 @@ The characters, the retrieval-augmented prompt, the streaming chat turn and the 
 
 Goals
 - G1. Feature parity for: chatting with a character (text and one image per message), the Chats list, character notes, "Your note", note replies, deleting a conversation, deleting the account.
-- G2. A backend with **no dependency** on ReelLove tables, functions, secrets or cron jobs.
+- G2. A backend with **no dependency** on the reference app tables, functions, secrets or cron jobs.
 - G3. Behaviour that was learned the hard way (section 7) survives the port.
 
 Non-goals
@@ -24,11 +24,11 @@ Non-goals
 - N2. No video, catalogue, episodes, coins, store, VIP, push notifications, comments.
 - N3. No guest mode in v1 (see call C2).
 - N4. No generalisation of the canon ingestion to arbitrary stories (see call C5).
-- N5. No data migration from the existing ReelLove project (users, conversations and memories start empty).
+- N5. No data migration from the existing reference-app project (users, conversations and memories start empty).
 - N6. No offline mode or local database in v1.
 
 Anti-goals (a failure even if it technically works)
-- A1. A schema that still carries dead ReelLove columns, foreign keys or enum values "for later".
+- A1. A schema that still carries dead reference-app columns, foreign keys or enum values "for later".
 - A2. A second source of truth for the voice/typing rules: `TWEET_REGISTER` and its companions stay a single shared definition.
 - A3. Client-side secrets: the Gemini key and the service-role key never reach the app.
 
@@ -75,13 +75,13 @@ My calls (proposals; not yet confirmed by the owner, change freely)
 
 1. **Clean baseline (chosen, D5).** One new baseline migration containing only chat, canon and notes objects; edge functions ported with gating and billing removed. Trade-off: `begin_chat_turn`, `search_canon`, `recent_conversations` and a few others must be rewritten by hand; mitigated by porting the existing SQL self-checks and failing the build when they do not pass.
 2. Replay the existing migrations plus stub `series`/`episodes`/`profiles` tables. Faster to start, but keeps dormant billing and gating code and foreign keys to tables nobody owns. Rejected.
-3. Replay, then drop the ReelLove parts in a final migration. Ends up where (1) does with more steps and brittle foreign-key surgery. Rejected.
+3. Replay, then drop the reference-app parts in a final migration. Ends up where (1) does with more steps and brittle foreign-key surgery. Rejected.
 
 ## 5. Backend specification
 
 ### 5.1 Project bootstrap
 - B1. New Supabase project. Extensions: `vector`, `pg_cron`, `pg_net`.
-- B2. Secrets: `GEMINI_API_KEY` as an edge-function secret. Vault entries `project_url` and `service_role_key` for the notes cron. These are created by a documented bootstrap step, **never committed in a migration**. (In ReelLove they came from an unrelated push-notification migration; the new project must create them itself.)
+- B2. Secrets: `GEMINI_API_KEY` as an edge-function secret. Vault entries `project_url` and `service_role_key` for the notes cron. These are created by a documented bootstrap step, **never committed in a migration**. (In the reference app they came from an unrelated push-notification migration; the new project must create them itself.)
 - B3. The embedding dimension is 768 (`gemini-embedding-001` truncated, normalised) and is fixed for the life of the project.
 - B4. Models: chat model is the alias used in `supabase/functions/_shared/gemini.ts` (`CHAT_MODEL`); keep it an alias, not a pinned version, for the reason documented there.
 
@@ -155,7 +155,7 @@ Stack (calls; the builder may substitute equivalents with a reason)
 - Coil for images; the system Photo Picker for attachments. Downscale to a 1280 px long edge as JPEG before upload (see `src/data/chat-images.ts` for the exact quality).
 - minSdk 26. Dark and light chat themes with a crossfade, from `src/constants/chat-theme.ts`.
 
-Screens and components (sources in `src/app/chat`, `src/app/(tabs)/chats.tsx`, `src/components/reellove/chat/*`)
+Screens and components (sources in `src/app/chat`, `src/app/(tabs)/chats.tsx`, `src/components/<app>/chat/*`)
 - Sign-in screen; Chats tab (notes row, conversation list with swipe-to-delete, unread state, empty state); Chat screen (bubbles, narration lines, emoji-only bubble, image bubble, typing indicator, day stamp, seen mark, composer with attachment, theme toggle); note bubble/sheet, "Your note" composer and sheet, note-reply quote.
 - A character picker is required because the app no longer has a series page to start a chat from: a simple list of playable characters (`useChatCharacters` equivalent) that opens a chat.
 - Account screen with sign-out and delete-account.
@@ -187,7 +187,7 @@ These come from bugs already paid for in the source repository (see its `CLAUDE.
 ## 8. Acceptance criteria
 
 Backend
-- AC1. A fresh Supabase project plus the baseline migration, bootstrap step and canon publish produces a working chat for a signed-in Google user with no ReelLove object present (no `series`, `episodes`, `profiles`, `coin_transactions` in the schema).
+- AC1. A fresh Supabase project plus the baseline migration, bootstrap step and canon publish produces a working chat for a signed-in Google user with no reference-app object present (no `series`, `episodes`, `profiles`, `coin_transactions` in the schema).
 - AC2. Ported self-checks pass (each line `PASS`): turn lifecycle and idempotency (adapted from `chat-billing-check.sql`: cap and refund behaviour, no coins), `delete-chat-session-check.sql`, `user-notes-check.sql`, `note-length-check.sql`, plus a new privilege-escalation check for V12 and a `proacl` check for both `anon` and `authenticated`.
 - AC3. `search_canon` returns facts and dialogue for a question with and without an embedding (keyword fallback), and no function takes an episode ceiling.
 - AC4. The daily cap (C12): turn `max_turns_per_day + 1` returns 429 `daily_chat_limit_reached`; a failed turn does not consume one; a `pending` turn older than 5 minutes does not consume one; retrying a failed turn with the same id re-runs it without a second slot; the day boundary is UTC.
@@ -227,7 +227,7 @@ Each slice is its own reviewable change. A slice that touches grants, RLS, auth 
 
 Needs from the owner before slice 1
 - O1. New Supabase project reference and confirmation that its region is acceptable.
-- O2. A Gemini API key owned by the new project (separate quota and billing from ReelLove).
+- O2. A Gemini API key owned by the new project (separate quota and billing from the reference app).
 - O3. Google Cloud OAuth clients (Web client for Supabase, Android client with the app's SHA-1).
 - O4. Application id / package name and app name.
 
@@ -248,5 +248,5 @@ Left to the builder
 | SQL checks | `supabase/tests/chat-billing-check.sql`, `delete-chat-session-check.sql`, `user-notes-check.sql`, `note-length-check.sql` |
 | Client data | `src/data/chat.ts`, `chats-home.ts`, `my-note.ts`, `chat-images.ts` |
 | Client logic | `src/lib/chat-rows.ts`, `chat-segments.ts`, `emoji-message.ts`, `note-reactions.ts` |
-| Client UI | `src/app/chat/[characterId].tsx`, `src/app/(tabs)/chats.tsx`, `src/components/reellove/chat/*`, `src/constants/chat-theme.ts` |
+| Client UI | `src/app/chat/[characterId].tsx`, `src/app/(tabs)/chats.tsx`, `src/components/<app>/chat/*`, `src/constants/chat-theme.ts` |
 | Canon | `content/hired-by-the-heir/**`, `scripts/ingest-hbth.mjs`, `scripts/publish-canon.mjs` |
