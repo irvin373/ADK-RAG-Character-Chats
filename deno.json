@@ -1,6 +1,6 @@
 {
   "nodeModulesDir": "none",
   "tasks": {
-    "test": "deno test supabase/functions"
+    "test": "deno test --allow-env supabase/functions"
   }
 }

@@ -260,7 +260,7 @@ function main() {
   console.log(`  characters  ${data.characters.map((c) => c.slug).join(', ')}`);
   console.log(`  chunks      ${data.events.length + factCount + dialogueCount}`);
   console.log(`  wrote       ${outPath} (${sql.length} bytes)`);
-  console.log(`\n  apply with: supabase db query --linked -f ${outPath}`);
+  console.log(`\n  apply with: psql "$DB_URL" -v ON_ERROR_STOP=1 -f ${outPath}`);
   if (!approve) console.log('  draft: nothing is retrievable until published with --approve.');
 }
 
