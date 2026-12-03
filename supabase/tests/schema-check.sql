@@ -80,6 +80,11 @@ begin
                   and indexdef ilike '%using btree%' and indexdef like '%(version_id, chronology_order)%') into v_ok;
   v_report := v_report || case when v_ok then E'PASS: btree index on rag_chunks (version_id, chronology_order)\n'
     else E'FAIL: btree index (version_id, chronology_order) missing\n' end;
+  select exists (select 1 from pg_indexes where schemaname = 'public' and tablename = 'chat_messages'
+                  and indexdef ilike 'create unique index%' and indexdef like '%(turn_id, role)%'
+                  and indexdef not ilike '% where %') into v_ok;
+  v_report := v_report || case when v_ok then E'PASS: chat_messages has a full unique index on (turn_id, role)\n'
+    else E'FAIL: full unique index chat_messages (turn_id, role) missing\n' end;
 
   -- RLS on every public table
   select count(*) into v_n from pg_class c join pg_namespace n on n.oid = c.relnamespace

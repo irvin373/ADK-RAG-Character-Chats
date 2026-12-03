@@ -119,7 +119,8 @@ Deno.serve(async (req) => {
     p_client_turn_id: body.client_turn_id,
   });
   if (turnErr) {
-    return Response.json({ error: beginTurnErrorCode(turnErr.message ?? '') }, { status: 429 });
+    const { status, error } = beginTurnErrorCode(turnErr.message ?? '');
+    return Response.json({ error }, { status });
   }
   const turn = Array.isArray(turnRows) ? turnRows[0] : turnRows;
   const turnId: string | undefined = turn?.turn_id;
@@ -217,9 +218,12 @@ Deno.serve(async (req) => {
           p_embedding: embeddingLiteral,
           p_limit: MEMORY_LIMIT,
         }),
+        // This turn's own user message (stored by an earlier attempt) is
+        // excluded: the prompt below carries it, so it must not appear twice.
         admin.from('chat_messages')
           .select('role, raw_text')
           .eq('session_id', session.id)
+          .or(`turn_id.is.null,turn_id.neq.${turnId}`)
           .order('created_at', { ascending: false })
           .limit(HISTORY_TURNS),
       ]);
@@ -265,31 +269,23 @@ Deno.serve(async (req) => {
 
     // The user's message is persisted before the reply streams, so an
     // interrupted turn still leaves the conversation coherent on reopen.
-    // An opening has no user message. A retried turn already stored it on
-    // its first attempt, so it is not stored twice.
+    // An opening has no user message. A retried or concurrent attempt for
+    // the same turn may already have stored it; the unique (turn_id, role)
+    // index makes this a no-op then, so it is never stored twice.
     if (!isOpening) {
-      const { data: existingUser } = await admin
-        .from('chat_messages')
-        .select('id')
-        .eq('turn_id', turnId)
-        .eq('role', 'user')
-        .limit(1)
-        .maybeSingle();
-      if (!existingUser) {
-        const { error: userMsgErr } = await admin.from('chat_messages').insert({
-          session_id: session.id,
-          turn_id: turnId,
-          user_id: user.id,
-          role: 'user',
-          raw_text: message,
-          segments_json: message ? [{ type: 'dialogue', text: message }] : [],
-          attachment_path: attachment,
-          attachment_width: body.attachment_width,
-          attachment_height: body.attachment_height,
-          note_quote: noteQuote || null,
-        });
-        if (userMsgErr) throw new Error(`user_message: ${userMsgErr.message}`);
-      }
+      const { error: userMsgErr } = await admin.from('chat_messages').upsert({
+        session_id: session.id,
+        turn_id: turnId,
+        user_id: user.id,
+        role: 'user',
+        raw_text: message,
+        segments_json: message ? [{ type: 'dialogue', text: message }] : [],
+        attachment_path: attachment,
+        attachment_width: body.attachment_width,
+        attachment_height: body.attachment_height,
+        note_quote: noteQuote || null,
+      }, { onConflict: 'turn_id,role', ignoreDuplicates: true });
+      if (userMsgErr) throw new Error(`user_message: ${userMsgErr.message}`);
     }
 
     // The image is fetched as the service role: the bucket is private.
@@ -374,6 +370,19 @@ Deno.serve(async (req) => {
           const { text: cleaned, mood } = extractMood(full);
           const segments = parseSegments(cleaned);
 
+          // Sends the reply another attempt for this turn already stored.
+          const sendStored = async (detail: string) => {
+            const existing = await storedReply(admin, turnId);
+            if (existing) {
+              send('turn_completed', {
+                message_id: existing.id,
+                segments: existing.segments_json ?? [],
+              });
+            } else {
+              send('turn_error', { error: 'generation_failed', detail });
+            }
+          };
+
           const { data: saved, error: saveErr } = await admin
             .from('chat_messages')
             .insert({
@@ -386,12 +395,27 @@ Deno.serve(async (req) => {
             })
             .select('id')
             .single();
+          // 23505 on (turn_id, role): a concurrent attempt stored its reply
+          // first. That attempt settles the turn; this one only reports it.
+          if (saveErr?.code === '23505') {
+            await sendStored('reply_conflict');
+            return;
+          }
           if (saveErr || !saved) throw new Error(`assistant_message: ${saveErr?.message ?? 'no row'}`);
 
-          // Only a still-pending turn completes. If a concurrent attempt for
-          // the same turn already settled it, this reply is withdrawn so the
-          // turn keeps exactly one assistant message.
-          const { data: settled } = await admin
+          // Withdraws this attempt's reply. A failed delete is surfaced, never
+          // silently left as a second reply candidate.
+          const withdraw = async () => {
+            const { error: delErr } = await admin.from('chat_messages').delete().eq('id', saved.id);
+            if (delErr) console.error(`chat: withdraw reply ${saved.id} failed: ${delErr.message}`);
+            return delErr;
+          };
+
+          // Only a still-pending turn completes (defence in depth behind the
+          // unique index). If the update itself errors, the reply is
+          // withdrawn and the catch marks the turn failed, so a turn never
+          // stays pending after its generation ended (V1).
+          const { data: settled, error: settleErr } = await admin
             .from('chat_turns')
             .update({
               status: 'completed',
@@ -402,16 +426,16 @@ Deno.serve(async (req) => {
             .eq('id', turnId)
             .eq('status', 'pending')
             .select('id');
+          if (settleErr) {
+            await withdraw();
+            throw new Error(`complete_turn: ${settleErr.message}`);
+          }
           if (!settled || settled.length === 0) {
-            await admin.from('chat_messages').delete().eq('id', saved.id);
-            const existing = await storedReply(admin, turnId);
-            if (existing) {
-              send('turn_completed', {
-                message_id: existing.id,
-                segments: existing.segments_json ?? [],
-              });
+            const delErr = await withdraw();
+            if (delErr) {
+              send('turn_error', { error: 'generation_failed', detail: 'withdraw_failed' });
             } else {
-              send('turn_error', { error: 'generation_failed', detail: 'turn_not_pending' });
+              await sendStored('turn_not_pending');
             }
             return;
           }
