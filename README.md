@@ -82,3 +82,18 @@ TEST_USER_JWT=... CHARACTER_ID=<character-uuid> bash scripts/smoke-chat.sh
 It asserts: events arrive in order `turn_started`, one or more `segment_delta`, optional `mood`, `turn_completed`; replaying the same `client_turn_id` creates no second assistant message; and a turn over the daily cap returns HTTP 429 `daily_chat_limit_reached`. The cap counts the user's turns for the current UTC day, so the script counts the turns already used today and sets `chat_config.max_turns_per_day` to that count (not a fixed 2) before sending the over-cap turn. The original value is restored by an exit trap even when an assertion fails. Run it against a test user, not a real one.
 
 **Warning:** `chat_config` is global. While the over-cap step runs, every user in that project is capped. Never run this against production with real traffic. The script refuses to start if the current cap is below 1 (a previous failed restore); fix the cap manually first.
+
+## Notes cron & Vault bootstrap
+
+Deploy the notes edge functions (`post-notes` requires the service-role JWT; `note-responses` requires a signed-in user JWT):
+
+```sh
+supabase functions deploy post-notes note-responses
+```
+
+Migration `20261203000100_notes_cron.sql` schedules `post-notes-every-2h` (`0 12,14,16,18,20,22,0,2,4 * * *` UTC) via `pg_cron` and `pg_net` using two Supabase Vault secrets (`project_url` and `service_role_key`). Create those Vault entries once per environment (`staging` then `production`) using `psql "$DB_URL"` — never commit real keys:
+
+```sql
+select vault.create_secret('https://<project-ref>.supabase.co', 'project_url');
+select vault.create_secret('<service-role-key>', 'service_role_key');
+```
