@@ -1,0 +1,72 @@
+{
+  "id": "E01_S01",
+  "episode": 1,
+  "scene": 1,
+  "title": "COLD OPEN: THE THRONE HALL",
+  "summary": "Throne Hall summons; King Argonus impatient; Bradis orders Vikar to find Agon",
+  "participants": [
+    "VIKAR",
+    "BRADIS"
+  ],
+  "location": "COLD OPEN: THE THRONE HALL",
+  "chronology_order": 1,
+  "unlock_episode": 1,
+  "source_spans": [
+    {
+      "episode": 1,
+      "scene": 1,
+      "paragraph_start": 4,
+      "paragraph_end": 12,
+      "text_hash": "ca54d704670464a2ba00100d65a9f962e80a8892b0112b231fd5725a7f5fbcaf"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 7,
+      "speaker": "VIKAR",
+      "kind": "inner_monologue",
+      "parenthetical": null,
+      "quote_text": "Keep your eyes off the dais, Vikar. Don't think about whose bed he stumbled out of this morning. You’re a servant of the crown. Your only job today is to make sure that arrogant idiot doesn't humiliate the royal family in front of the entire kingdom."
+    },
+    {
+      "paragraph": 11,
+      "speaker": "BRADIS",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Find him."
+    },
+    {
+      "paragraph": 12,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": "lets out a faint, resigned breath",
+      "quote_text": "...Consider it done."
+    }
+  ],
+  "narration": [
+    {
+      "paragraph": 5,
+      "text": "The grand Throne Hall of Ilaria gleams under massive crystal chandeliers. Heavy perfume and nervous whispers drift through the crowded room. No one understands why King Argonus summoned virtually every noble house in the realm on such short notice."
+    },
+    {
+      "paragraph": 6,
+      "text": "Below the dais, VIKAR MONTEBELLO stands straight, hands neatly folded, maintaining a picture-perfect veneer of indifference."
+    },
+    {
+      "paragraph": 8,
+      "text": "Beside the throne, Vikar’s father, BRADIS MONTEBELLO—the King’s trusted advisor—bows slightly, whispering a quick update to the monarch. Yet one spot remains conspicuously vacant: Prince Agon’s seat."
+    },
+    {
+      "paragraph": 9,
+      "text": "King Argonus glares at the empty chair, his knuckles white around his scepter. His patience is running dead dry."
+    },
+    {
+      "paragraph": 10,
+      "text": "The King casts a sharp, silent glance at Bradis. Bradis nods slightly, steps back into the crowd, and turns to his son, keeping his voice down."
+    }
+  ],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

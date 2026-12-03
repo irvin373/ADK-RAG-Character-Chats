@@ -1,0 +1,142 @@
+{
+  "id": "E03_S03",
+  "episode": 3,
+  "scene": 3,
+  "title": "THE DEAL AND THE IRON RULE",
+  "summary": "Vikar agrees to fake-bride plan conditional on Agon's exclusivity; Agon agrees",
+  "participants": [
+    "AGON",
+    "VIKAR"
+  ],
+  "location": "THE DEAL AND THE IRON RULE",
+  "chronology_order": 11,
+  "unlock_episode": 3,
+  "source_spans": [
+    {
+      "episode": 3,
+      "scene": 3,
+      "paragraph_start": 125,
+      "paragraph_end": 143,
+      "text_hash": "6aa832e6a22905b89aa023abcfd1112708a4e01675ca4023cf68adcd2142538f"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 127,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Vikar, please. If you don't help me, my father registers my marriage to Evelyn tomorrow. You’re the only person who can pull this off."
+    },
+    {
+      "paragraph": 128,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Find someone else."
+    },
+    {
+      "paragraph": 129,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Anyone else would expect this to become real. They'd use it to climb the ladder."
+    },
+    {
+      "paragraph": 130,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "And you think I wouldn't?"
+    },
+    {
+      "paragraph": 131,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "No. Because you know me. (touches Vikar's chest) Not 'Prince Agon.' Me. I can't marry a stranger just because my father needs a political move. At least... not now."
+    },
+    {
+      "paragraph": 133,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "What am I to you in this little game? A meat shield?"
+    },
+    {
+      "paragraph": 134,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": "smirking, boxing him in",
+      "quote_text": "My fake bride. All you have to do is pretend you’re crazy about me, dance with me at the ball, and drive my father up the wall."
+    },
+    {
+      "paragraph": 135,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "And when he backs down?"
+    },
+    {
+      "paragraph": 136,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Then we’re both free. You go back to your life, I go back to mine."
+    },
+    {
+      "paragraph": 139,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "I’ll do it. But I have one condition."
+    },
+    {
+      "paragraph": 140,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Name it."
+    },
+    {
+      "paragraph": 141,
+      "speaker": "VIKAR",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "While we’re pretending... you don't see anyone else. No duke’s daughters, no earl’s sons, no flirty games with half the academy. If I’m risking everything for this lie, I will not spend my nights wondering who you’re screwing behind my back."
+    },
+    {
+      "paragraph": 143,
+      "speaker": "AGON",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Done. If you’re mine, I’m yours. Fake or not."
+    }
+  ],
+  "narration": [
+    {
+      "paragraph": 126,
+      "text": "Agon’s expression turns dead serious."
+    },
+    {
+      "paragraph": 132,
+      "text": "Vikar’s heart stabs with pain."
+    },
+    {
+      "paragraph": 137,
+      "text": "Free. The word stings like poison."
+    },
+    {
+      "paragraph": 138,
+      "text": "As Agon leans in, his lips hovering inches away—Vikar plants his palm firmly against Agon’s chest, holding him off."
+    },
+    {
+      "paragraph": 142,
+      "text": "Agon blinks, surprised, before a genuine grin breaks across his face."
+    }
+  ],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}
