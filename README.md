@@ -34,7 +34,7 @@ Prerequisites: Supabase CLI, `psql`, `curl`, the project's database password, an
 
    ```sh
    export DB_URL='postgresql://postgres:<db-password>@db.<project-ref>.supabase.co:5432/postgres'
-   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/seed/canon-hbth.sql
+   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/seed/canon-fma.sql
    ```
 
    If the direct database host is IPv6-only and unreachable from your network, use the pooler connection string from the dashboard (Connect) instead.
@@ -130,3 +130,32 @@ cd android && ./gradlew testDebugUnitTest assembleDebug
 ```
 
 Meetup legal docs for `rag-client` live in [`docs/legal/privacy-policy.md`](docs/legal/privacy-policy.md) and [`docs/legal/terms.md`](docs/legal/terms.md).
+
+## Web client (Next.js)
+
+Standalone Next.js (App Router, TypeScript, Tailwind CSS) client in [`web/`](web/) with full feature parity to the Android client. It talks to Supabase Auth, PostgREST RPCs, and Storage directly, and proxies the Edge Functions (`chat`, `chat-image`, `delete-account`, `note-responses`) through Next.js Route Handlers (`web/src/app/api/*`) so the Supabase backend needs zero CORS changes.
+
+### Configuration
+
+Copy [`web/.env.example`](web/.env.example) to `web/.env.local` (gitignored) and paste `API_URL` and `ANON_KEY` from `supabase status` (or your remote project):
+
+```sh
+cp web/.env.example web/.env.local
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase URL (`http://127.0.0.1:55321` locally) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
+| `NEXT_PUBLIC_ENABLE_GOOGLE_AUTH` | Set `true` to show the optional Google OAuth button |
+| `NEXT_PUBLIC_DEMO_EMAIL` / `NEXT_PUBLIC_DEMO_PASSWORD` | Credentials used by the 1-click **Enter Meetup Demo** button |
+
+### Run & verify
+
+```sh
+cd web && pnpm install
+pnpm dev          # http://localhost:3000
+pnpm test         # Vitest unit & proxy tests
+pnpm typecheck    # TypeScript check
+pnpm build        # Production build
+```

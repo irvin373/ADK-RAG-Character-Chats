@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/* Palettes follow android ui/theme/ChatColors.kt (warm ivory / warm obsidian). */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#faf6f0, #121110);
+  --surface: light-dark(#f3ede3, #1a1817);
+  --elevated: light-dark(#ffffff, #23201e);
+  --variant: light-dark(#eae2d6, #2b2724);
+  --primary: light-dark(#1e1a17, #f4efea);
+  --secondary: light-dark(#5d544c, #b5aca3);
+  --muted: light-dark(#6f665d, #958c84);
+  --accent: light-dark(#8c4a32, #d99b66);
+  --on-accent: light-dark(#fffbf7, #1c140f);
+  --user: light-dark(#24201d, #7d3f2e);
+  --user-text: light-dark(#faf6f0, #fff8f4);
+  --assistant: light-dark(#efe9df, #211e1c);
+  --assistant-border: light-dark(#dfd5c7, #332e2a);
+  --narration: light-dark(#6b6157, #a79d93);
+  --send: light-dark(#24201d, #d99b66);
+  --send-text: light-dark(#faf6f0, #1b1410);
+  --divider: light-dark(#e4dbce, #2b2623);
+  --danger-bg: light-dark(#fdecec, #381e1e);
+  --danger-border: light-dark(#e4b4b4, #6e3333);
+  --danger: light-dark(#8c1d18, #ffdad6);
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-variant: var(--variant);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-user: var(--user);
+  --color-user-text: var(--user-text);
+  --color-assistant: var(--assistant);
+  --color-assistant-border: var(--assistant-border);
+  --color-narration: var(--narration);
+  --color-send: var(--send);
+  --color-send-text: var(--send-text);
+  --color-divider: var(--divider);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility btn {
+  @apply rounded-full px-4 py-2 text-sm font-medium;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-send text-send-text;
+  }
+  .btn-quiet {
+    @apply btn border border-divider text-secondary hover:bg-variant;
+  }
+  .btn-danger {
+    @apply btn border border-danger-border bg-danger-bg text-danger;
+  }
+  .field {
+    @apply w-full rounded-xl border border-divider bg-surface px-3 py-2 text-base;
+  }
+}
+
+dialog {
+  margin: auto;
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: min(40rem, calc(100dvh - 2rem));
+  border: 1px solid var(--divider);
+  border-radius: 1.25rem;
+  background: var(--elevated);
+  color: var(--primary);
+  padding: 0;
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.composer-input {
+  field-sizing: content;
+  width: 100%;
+  min-height: 2.5rem;
+  max-height: 10rem;
+  resize: none;
+}
+
+.typing-dot {
+  animation: typing 1.2s infinite;
+}
+
+@keyframes typing {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot {
+    animation: none;
+  }
+}

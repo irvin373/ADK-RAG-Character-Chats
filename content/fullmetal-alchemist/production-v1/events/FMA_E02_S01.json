@@ -1,0 +1,52 @@
+{
+  "id": "FMA_E02_S01",
+  "episode": 2,
+  "scene": 1,
+  "title": "The Sewing-Life Alchemist",
+  "summary": "The brothers study with Shou Tucker and befriend his daughter Nina and her dog Alexander. They discover Tucker fused Nina and Alexander into a chimera to keep his license. They cannot save her.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE",
+    "SHOU TUCKER",
+    "NINA"
+  ],
+  "location": "Tucker house, Central",
+  "chronology_order": 4,
+  "source_spans": [
+    {
+      "episode": 2,
+      "scene": 1,
+      "paragraph_start": 10,
+      "paragraph_end": 12,
+      "text_hash": "b9414f2b865abf9a503c9bd1a70b827a2e593251ff9bfa47c818e9ae95684200"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 10,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "You did this to your own daughter. Do not call it research."
+    },
+    {
+      "paragraph": 11,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "There has to be a way to separate them. There has to be."
+    },
+    {
+      "paragraph": 12,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "All that alchemy, and we could not help one little girl."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

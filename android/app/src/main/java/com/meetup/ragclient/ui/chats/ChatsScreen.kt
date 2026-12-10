@@ -416,8 +416,8 @@ private fun ChatsScreenPreview() {
                     CharacterNote(
                         id = "cn1",
                         characterId = "c1",
-                        characterSlug = "vikar",
-                        characterName = "Vikar",
+                        characterSlug = "edward",
+                        characterName = "Edward",
                         kind = NoteKind.TEXT,
                         body = "still awake",
                         postedAt = now,
@@ -428,9 +428,9 @@ private fun ChatsScreenPreview() {
                     ConversationSummary(
                         sessionId = "s1",
                         characterId = "c1",
-                        characterSlug = "vikar",
-                        characterName = "Vikar",
-                        storyTitle = "Hired by the Heir",
+                        characterSlug = "edward",
+                        characterName = "Edward",
+                        storyTitle = "Fullmetal Alchemist",
                         lastMessage = "you always check the ledgers twice",
                         lastMessageAt = now,
                         unreadCount = 1,

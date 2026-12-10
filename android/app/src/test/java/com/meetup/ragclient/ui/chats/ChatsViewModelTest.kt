@@ -83,7 +83,7 @@ class ChatsViewModelTest {
         characterId = characterId,
         characterSlug = characterName.lowercase(),
         characterName = characterName,
-        storyTitle = "Hired by the Heir",
+        storyTitle = "Fullmetal Alchemist",
         lastMessage = lastMessage,
         lastMessageAt = lastMessageAt,
         unreadCount = unreadCount,
@@ -113,7 +113,7 @@ class ChatsViewModelTest {
 
         // Completing a turn in a new session marks conversations dirty (V6).
         chatRepo.backendConversations.add(
-            summary("s2", characterId = "char-2", characterName = "Agon", lastMessage = "new thread", lastMessageAt = t3),
+            summary("s2", characterId = "char-2", characterName = "Alphonse", lastMessage = "new thread", lastMessageAt = t3),
         )
         chatRepo.simulateTurnCompleted()
         assertTrue(vm.uiState.value.isConversationsDirty)
@@ -127,8 +127,8 @@ class ChatsViewModelTest {
 
     @Test
     fun `V7 AC12 delete confirmation removes conversation and cancel preserves it`() = runTest {
-        val s1 = summary("s1", characterName = "Vikar", lastMessageAt = t2)
-        val s2 = summary("s2", characterName = "Agon", lastMessageAt = t1)
+        val s1 = summary("s1", characterName = "Edward", lastMessageAt = t2)
+        val s2 = summary("s2", characterName = "Alphonse", lastMessageAt = t1)
         val chatRepo = FakeChatRepository(backendConversations = mutableListOf(s1, s2))
         val vm = ChatsViewModel(chatRepo, FakeNotesRepository(), FakeAuthRepository())
 
@@ -152,7 +152,7 @@ class ChatsViewModelTest {
 
     @Test
     fun `V7 delete failure surfaces error banner and keeps conversation`() = runTest {
-        val s1 = summary("s1", characterName = "Vikar", lastMessageAt = t2)
+        val s1 = summary("s1", characterName = "Edward", lastMessageAt = t2)
         val chatRepo = FakeChatRepository(backendConversations = mutableListOf(s1)).apply {
             failDelete = true
         }
@@ -216,9 +216,9 @@ class ChatsViewModelTest {
     fun `AC11 replying to character note starts session and navigates with noteQuote`() = runTest {
         val textNote = CharacterNote(
             id = "note-text",
-            characterId = "char-vikar",
-            characterSlug = "vikar",
-            characterName = "Vikar",
+            characterId = "char-edward",
+            characterSlug = "edward",
+            characterName = "Edward",
             kind = NoteKind.TEXT,
             body = "ledgers never sleep",
             postedAt = t1,
@@ -226,9 +226,9 @@ class ChatsViewModelTest {
         )
         val musicNote = CharacterNote(
             id = "note-music",
-            characterId = "char-agon",
-            characterSlug = "agon",
-            characterName = "Agon",
+            characterId = "char-alphonse",
+            characterSlug = "alphonse",
+            characterName = "Alphonse",
             kind = NoteKind.MUSIC,
             songTitle = "After Hours",
             artist = "The Weeknd",
@@ -249,9 +249,9 @@ class ChatsViewModelTest {
         }
 
         assertNull(vm.uiState.value.selectedCharacterNote)
-        assertEquals(listOf("char-vikar" to null), chatRepo.startedSessions)
+        assertEquals(listOf("char-edward" to null), chatRepo.startedSessions)
         assertEquals(
-            listOf(Triple("char-vikar", "session-1", "ledgers never sleep")),
+            listOf(Triple("char-edward", "session-1", "ledgers never sleep")),
             navigations,
         )
 
@@ -261,7 +261,7 @@ class ChatsViewModelTest {
             navigations.add(Triple(charId, sessionId, quote))
         }
         assertEquals(
-            Triple("char-agon", "session-2", "After Hours · The Weeknd"),
+            Triple("char-alphonse", "session-2", "After Hours · The Weeknd"),
             navigations.last(),
         )
 
@@ -282,13 +282,13 @@ class ChatsViewModelTest {
             ),
             chatRepo.sentTurns,
         )
-        assertEquals(Triple("char-vikar", "session-3", null), navigations.last())
+        assertEquals(Triple("char-edward", "session-3", null), navigations.last())
     }
 
     @Test
     fun `character picker supports direct start and optional scenario selection`() = runTest {
-        val vikar = ChatCharacter(id = "c1", storyId = 1L, slug = "vikar", displayName = "Vikar")
-        val agon = ChatCharacter(id = "c2", storyId = 1L, slug = "agon", displayName = "Agon")
+        val edward = ChatCharacter(id = "c1", storyId = 1L, slug = "edward", displayName = "Edward")
+        val alphonse = ChatCharacter(id = "c2", storyId = 1L, slug = "alphonse", displayName = "Alphonse")
         val scenario = ChatScenario(
             id = "sc1",
             versionId = "v1",
@@ -299,7 +299,7 @@ class ChatsViewModelTest {
             playerRole = "Guest",
         )
         val chatRepo = FakeChatRepository(
-            characters = listOf(vikar, agon),
+            characters = listOf(edward, alphonse),
             scenariosByCharacter = mapOf(
                 "c1" to emptyList(),
                 "c2" to listOf(scenario),
@@ -311,22 +311,22 @@ class ChatsViewModelTest {
         // Opening picker loads active characters.
         vm.openCharacterPicker()
         assertTrue(vm.uiState.value.characterPicker.isOpen)
-        assertEquals(listOf(vikar, agon), vm.uiState.value.characterPicker.characters)
+        assertEquals(listOf(edward, alphonse), vm.uiState.value.characterPicker.characters)
 
         // Character with no scenarios starts session directly.
-        vm.selectCharacterForNewChat(vikar) { c, s, q -> opened.add(Triple(c, s, q)) }
+        vm.selectCharacterForNewChat(edward) { c, s, q -> opened.add(Triple(c, s, q)) }
         assertFalse(vm.uiState.value.characterPicker.isOpen)
         assertEquals(listOf("c1" to null), chatRepo.startedSessions)
         assertEquals(listOf(Triple("c1", "session-1", null)), opened)
 
         // Character with active scenarios shows scenarios, then picking one passes scenarioId.
         vm.openCharacterPicker()
-        vm.selectCharacterForNewChat(agon) { c, s, q -> opened.add(Triple(c, s, q)) }
+        vm.selectCharacterForNewChat(alphonse) { c, s, q -> opened.add(Triple(c, s, q)) }
         assertTrue(vm.uiState.value.characterPicker.isOpen)
-        assertEquals(agon, vm.uiState.value.characterPicker.selectedCharacter)
+        assertEquals(alphonse, vm.uiState.value.characterPicker.selectedCharacter)
         assertEquals(listOf(scenario), vm.uiState.value.characterPicker.scenarios)
 
-        vm.startConversationWithScenario(agon, scenario) { c, s, q -> opened.add(Triple(c, s, q)) }
+        vm.startConversationWithScenario(alphonse, scenario) { c, s, q -> opened.add(Triple(c, s, q)) }
         assertFalse(vm.uiState.value.characterPicker.isOpen)
         assertEquals("c2" to "sc1", chatRepo.startedSessions.last())
         assertEquals(Triple("c2", "session-2", null), opened.last())

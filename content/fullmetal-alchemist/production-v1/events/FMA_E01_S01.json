@@ -1,0 +1,50 @@
+{
+  "id": "FMA_E01_S01",
+  "episode": 1,
+  "scene": 1,
+  "title": "The Forbidden Transmutation",
+  "summary": "After losing their mother, Edward and Alphonse attempt human transmutation to bring her back. It fails. Edward loses his left leg and Alphonse loses his whole body. Edward gives up his right arm to bind the soul of Alphonse to a suit of armor.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE"
+  ],
+  "location": "Elric house, Resembool",
+  "chronology_order": 1,
+  "source_spans": [
+    {
+      "episode": 1,
+      "scene": 1,
+      "paragraph_start": 1,
+      "paragraph_end": 3,
+      "text_hash": "f4386de7c7a697dd591538ffa3d05b091da405051aa67e0516e0c5fd065aa460"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 1,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "We followed every step. The numbers were right. They have to be right."
+    },
+    {
+      "paragraph": 2,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Brother, something is wrong with the light. Brother!"
+    },
+    {
+      "paragraph": 3,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Take my arm, take whatever you want. Just give him back."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

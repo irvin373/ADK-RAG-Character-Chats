@@ -1,0 +1,52 @@
+{
+  "id": "FMA_E01_S03",
+  "episode": 1,
+  "scene": 3,
+  "title": "The Prophet of Liore",
+  "summary": "In Liore the brothers expose Father Cornello, who passes off alchemy as miracles using a fake Philosopher Stone. Edward tells Rose to stand up and walk forward on her own.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE",
+    "CORNELLO",
+    "ROSE"
+  ],
+  "location": "Liore",
+  "chronology_order": 3,
+  "source_spans": [
+    {
+      "episode": 1,
+      "scene": 3,
+      "paragraph_start": 7,
+      "paragraph_end": 9,
+      "text_hash": "667fb49c52fb7fddfc4b002356c68b0d1b9c041345e9631293c66e5838fc0f48"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 7,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "That is not a miracle. That is bad alchemy with good stage lighting."
+    },
+    {
+      "paragraph": 8,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "She really believed him. Please be gentle with her, Brother."
+    },
+    {
+      "paragraph": 9,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Nobody can walk for you. You have got two good legs, so use them."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

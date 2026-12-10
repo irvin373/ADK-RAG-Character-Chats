@@ -16,8 +16,8 @@ import {
 import { EMBEDDING_DIMENSION, EMBEDDING_MODEL } from './gemini.ts';
 
 const basePersona = {
-  display_name: 'Prince Agon',
-  identity: { full_name: 'Agon', role: 'Crown Prince' },
+  display_name: 'Alphonse Elric',
+  identity: { full_name: 'Alphonse', role: 'State Alchemist' },
   persona: { core: 'Charismatic and rebellious' },
   speech_style: { register: 'Loose, teasing' },
   motivations: { primary: 'Choose his own future' },
@@ -45,6 +45,14 @@ Deno.test('prompt carries the register, typed-not-spoken override and ignore-thr
   assert(p.includes(TYPED_NOT_SPOKEN));
   assert(p.split('\n').some((l) => l.startsWith('IGNORE THE STYLE OF THE MESSAGES ABOVE')));
   assert(p.includes(COMMON_EMOJI));
+});
+
+Deno.test('replies in Spanish by default, keeping the mood tag in English', () => {
+  const p = buildSystemPrompt(make());
+  assertMatch(p, /LANGUAGE\. Spanish is your default language/);
+  assertMatch(p, /only when their own words are clearly in another language/);
+  assertMatch(p, /English instructions describing the moment are not their words/);
+  assertMatch(p, /mood tag stays exactly as written, in English/);
 });
 
 Deno.test('keeps the unfinished-story and not-knowing lines, with no spoiler ceiling', () => {

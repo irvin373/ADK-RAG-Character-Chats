@@ -134,8 +134,8 @@ private fun CharacterAvatarPreview() {
                 modifier = Modifier.padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                CharacterAvatar(displayName = "Vikar", portraitAsset = null, size = 48.dp)
-                CharacterAvatar(displayName = "Agon Sterling", portraitAsset = "vikar.png", size = 48.dp)
+                CharacterAvatar(displayName = "Edward", portraitAsset = null, size = 48.dp)
+                CharacterAvatar(displayName = "Alphonse Elric", portraitAsset = "edward.png", size = 48.dp)
                 CharacterAvatar(displayName = "Alex Morgan", portraitAsset = "", size = 48.dp)
             }
         }

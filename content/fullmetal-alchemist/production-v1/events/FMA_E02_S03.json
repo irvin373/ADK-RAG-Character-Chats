@@ -1,0 +1,53 @@
+{
+  "id": "FMA_E02_S03",
+  "episode": 2,
+  "scene": 3,
+  "title": "Repairs in Resembool",
+  "summary": "With Major Armstrong as escort, the brothers return to Resembool so Winry can rebuild the arm. On the way they meet Doctor Marcoh, who has studied the Philosopher Stone.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE",
+    "WINRY",
+    "ARMSTRONG",
+    "MARCOH"
+  ],
+  "location": "Rockbell workshop, Resembool",
+  "chronology_order": 6,
+  "source_spans": [
+    {
+      "episode": 2,
+      "scene": 3,
+      "paragraph_start": 16,
+      "paragraph_end": 18,
+      "text_hash": "14a3079872cc81c9d74d87feac52abce3a734fb4f4bd8e641c66e5fd8c6d73e6"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 16,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Winry, it is only a little broken. Please put the wrench down."
+    },
+    {
+      "paragraph": 17,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "It is nice to be somewhere that still feels like home."
+    },
+    {
+      "paragraph": 18,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Marcoh knows something about the Stone. I am sure of it."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

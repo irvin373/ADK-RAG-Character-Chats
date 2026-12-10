@@ -284,8 +284,8 @@ private fun NotesRowPreview() {
                     CharacterNote(
                         id = "n1",
                         characterId = "c1",
-                        characterSlug = "vikar",
-                        characterName = "Vikar",
+                        characterSlug = "edward",
+                        characterName = "Edward",
                         kind = NoteKind.TEXT,
                         body = "ledgers never lie",
                         postedAt = now,
@@ -294,8 +294,8 @@ private fun NotesRowPreview() {
                     CharacterNote(
                         id = "n2",
                         characterId = "c2",
-                        characterSlug = "agon",
-                        characterName = "Agon",
+                        characterSlug = "alphonse",
+                        characterName = "Alphonse",
                         kind = NoteKind.MUSIC,
                         songTitle = "After Hours",
                         artist = "The Weeknd",

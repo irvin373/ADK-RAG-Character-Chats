@@ -1,0 +1,36 @@
+{
+  "series_slug": "fullmetal-alchemist",
+  "version_label": "production-v1",
+  "status": "draft",
+  "source_document": {
+    "filename": "hand-written demo canon",
+    "sha256": "4e4e0f4a917c2a7ccf0e0205e1655f72161df0ab2db28f4a53dfb55df557a209",
+    "source_type": "manual"
+  },
+  "counts": {
+    "episodes": 3,
+    "scenes": 8,
+    "dialogue": 24,
+    "narration": 0
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "The Price",
+      "logline": "A failed transmutation sends two brothers looking for their bodies.",
+      "scenes": 3
+    },
+    {
+      "number": 2,
+      "title": "Loss and Repair",
+      "logline": "Tragedy in Central and an attack send the brothers home to rebuild.",
+      "scenes": 3
+    },
+    {
+      "number": 3,
+      "title": "The Truth of the Stone",
+      "logline": "The research reveals what the Stone costs.",
+      "scenes": 2
+    }
+  ]
+}

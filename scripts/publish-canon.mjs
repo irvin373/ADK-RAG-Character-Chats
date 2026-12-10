@@ -18,8 +18,8 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const ROOT = 'content/hired-by-the-heir/production-v1';
-const STORY_TITLE = 'Hired by the Heir';
+const ROOT = 'content/fullmetal-alchemist/production-v1';
+const STORY_TITLE = 'Fullmetal Alchemist';
 const EMBEDDING_MODEL = 'gemini-embedding-001';
 
 /** Dollar-quoted literal: canon text is full of apostrophes and em dashes. */
@@ -37,16 +37,13 @@ const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 
 /** Facts reference characters by slug; events list speakers in caps. */
 const SLUG_BY_SPEAKER = {
-  AGON: 'agon',
-  VIKAR: 'vikar',
-  'KING ARGONUS': 'king_argonus',
-  'QUEEN HELENA': 'queen_helena',
-  BRADIS: 'bradis',
+  EDWARD: 'edward',
+  ALPHONSE: 'alphonse',
 };
 
 // Only these get a character row and a chat profile; the rest appear in canon
 // as participants without being chattable.
-const PLAYABLE = ['vikar', 'agon'];
+const PLAYABLE = ['edward', 'alphonse'];
 
 export function load() {
   const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
@@ -111,7 +108,7 @@ export function build({ manifest, events, characters, facts }, { approve }) {
   p('');
 
   p(`  insert into public.source_documents (version_id, filename, sha256, source_type)`);
-  p(`  values (v_version, ${lit(manifest.source_document.filename)}, ${lit(manifest.source_document.sha256)}, 'docx')`);
+  p(`  values (v_version, ${lit(manifest.source_document.filename)}, ${lit(manifest.source_document.sha256)}, ${lit(manifest.source_document.source_type)})`);
   p(`  on conflict (version_id, sha256) do update set filename = excluded.filename`);
   p(`  returning id into v_doc;`);
   // Spans have no natural key; clear and re-insert so a re-publish adds no rows.
@@ -243,7 +240,7 @@ function main() {
   const args = process.argv.slice(2);
   const approve = args.includes('--approve');
   const i = args.indexOf('--out');
-  const outPath = i >= 0 ? args[i + 1] : 'supabase/seed/canon-hbth.sql';
+  const outPath = i >= 0 ? args[i + 1] : 'supabase/seed/canon-fma.sql';
 
   const data = load();
   const sql = build(data, { approve });
@@ -251,7 +248,7 @@ function main() {
 
   const factCount = data.facts.length;
   const dialogueCount = data.events.reduce(
-    (n, e) => n + e.dialogue.filter((d) => ['AGON', 'VIKAR'].includes(d.speaker)).length,
+    (n, e) => n + e.dialogue.filter((d) => PLAYABLE.includes(SLUG_BY_SPEAKER[d.speaker])).length,
     0
   );
   console.log(`  version     ${data.manifest.version_label} (${approve ? 'APPROVED' : 'draft'})`);

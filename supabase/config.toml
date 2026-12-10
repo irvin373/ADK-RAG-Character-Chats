@@ -69,7 +69,7 @@ schema_paths = []
 enabled = true
 # Specifies an ordered list of seed files to load during db reset.
 # Supports glob patterns relative to supabase directory: "./seeds/*.sql"
-sql_paths = ["./seed/canon-hbth.sql"]
+sql_paths = ["./seed/canon-fma.sql"]
 
 [db.network_restrictions]
 # Enable management of network restrictions.
@@ -322,7 +322,7 @@ max_frequency = "5s"
 # `twitter`, `x`, `slack`, `spotify`, `workos`, `zoom`.
 [auth.external.apple]
 enabled = false
-client_id = ""
+client_id = "399132247031-jl53nkg06gkd9uoj8thbntaq815kdp5p.apps.googleusercontent.com"
 # DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
 secret = "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)"
 # Overrides the default auth callback URL derived from auth.external_url.
@@ -430,4 +430,7 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.note-responses]
+verify_jwt = true
+
+[functions.debug-prompt]
 verify_jwt = true

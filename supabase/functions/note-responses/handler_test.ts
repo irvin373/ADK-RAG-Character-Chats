@@ -33,11 +33,11 @@ const sampleNote: UserNoteRow = {
 
 const sampleChar: EligibleCharacter = {
   character_id: CHAR_ID,
-  slug: 'vikar',
-  display_name: 'Vikar Montebello',
+  slug: 'edward',
+  display_name: 'Edward Elric',
   version_id: VERSION_ID,
   persona: {
-    display_name: 'Vikar Montebello',
+    display_name: 'Edward Elric',
     identity: { role: 'Advisor son' },
     persona: { core: 'Composed', posting_style: { register: 'short' } },
     speech_style: { register: 'Formal' },

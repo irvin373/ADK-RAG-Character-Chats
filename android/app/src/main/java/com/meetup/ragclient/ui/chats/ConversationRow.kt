@@ -234,9 +234,9 @@ private fun ConversationRowPreview() {
             conversation = ConversationSummary(
                 sessionId = "s1",
                 characterId = "c1",
-                characterSlug = "vikar",
-                characterName = "Vikar",
-                storyTitle = "Hired by the Heir",
+                characterSlug = "edward",
+                characterName = "Edward",
+                storyTitle = "Fullmetal Alchemist",
                 lastMessage = "you showed up late again, didn't you",
                 lastMessageAt = Instant.parse("2026-12-03T11:45:00Z"),
                 unreadCount = 2,

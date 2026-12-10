@@ -1,0 +1,52 @@
+{
+  "id": "FMA_E02_S02",
+  "episode": 2,
+  "scene": 2,
+  "title": "The Scarred Man",
+  "summary": "A man with a scar who hunts State Alchemists attacks Edward in the rain. He destroys Edward automail arm and cracks the armor of Alphonse. Military reinforcements drive him off.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE",
+    "SCAR",
+    "ROY MUSTANG"
+  ],
+  "location": "Central streets",
+  "chronology_order": 5,
+  "source_spans": [
+    {
+      "episode": 2,
+      "scene": 2,
+      "paragraph_start": 13,
+      "paragraph_end": 15,
+      "text_hash": "e39690fa88485d4737cc4898af604f0c4fe07d6c1235c8af8fdb1d9be693ab8d"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 13,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "If it is me you want, leave my brother alone."
+    },
+    {
+      "paragraph": 14,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Do not you dare give up your life for me! Run!"
+    },
+    {
+      "paragraph": 15,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Look at us. We are a couple of broken toys, Al."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}
