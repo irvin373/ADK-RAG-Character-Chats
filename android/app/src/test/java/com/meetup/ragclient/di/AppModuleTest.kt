@@ -148,22 +148,22 @@ class AppModuleTest {
             assertNotNull(koin.get<AccountViewModel>())
 
             val nullParamsVm = koin.get<ChatViewModel> {
-                parametersOf(ChatRouteParams(characterId = "char-vikar"))
+                parametersOf(ChatRouteParams(characterId = "char-edward"))
             }
-            assertEquals("char-vikar", nullParamsVm.characterId)
+            assertEquals("char-edward", nullParamsVm.characterId)
             assertNull(nullParamsVm.uiState.value.sessionId)
             assertNull(nullParamsVm.uiState.value.pendingNoteQuote)
 
             val sessionOnlyVm = koin.get<ChatViewModel> {
                 parametersOf(
                     ChatRouteParams(
-                        characterId = "char-vikar",
+                        characterId = "char-edward",
                         sessionId = "sess-only",
                         noteQuote = null,
                     ),
                 )
             }
-            assertEquals("char-vikar", sessionOnlyVm.characterId)
+            assertEquals("char-edward", sessionOnlyVm.characterId)
             assertEquals("sess-only", sessionOnlyVm.uiState.value.sessionId)
             assertNull(sessionOnlyVm.uiState.value.pendingNoteQuote)
 
@@ -171,13 +171,13 @@ class AppModuleTest {
             val quoteOnlyVm = koin.get<ChatViewModel> {
                 parametersOf(
                     ChatRouteParams(
-                        characterId = "char-vikar",
+                        characterId = "char-edward",
                         sessionId = null,
                         noteQuote = quoteOnly,
                     ),
                 )
             }
-            assertEquals("char-vikar", quoteOnlyVm.characterId)
+            assertEquals("char-edward", quoteOnlyVm.characterId)
             assertNull(quoteOnlyVm.uiState.value.sessionId)
             assertEquals(quoteOnly, quoteOnlyVm.uiState.value.pendingNoteQuote)
 
@@ -185,13 +185,13 @@ class AppModuleTest {
             val fullParamsVm = koin.get<ChatViewModel> {
                 parametersOf(
                     ChatRouteParams(
-                        characterId = "char-agon",
+                        characterId = "char-alphonse",
                         sessionId = "sess-42",
                         noteQuote = noteQuote,
                     ),
                 )
             }
-            assertEquals("char-agon", fullParamsVm.characterId)
+            assertEquals("char-alphonse", fullParamsVm.characterId)
             assertEquals("sess-42", fullParamsVm.uiState.value.sessionId)
             assertEquals(noteQuote, fullParamsVm.uiState.value.pendingNoteQuote)
         } finally {
@@ -213,15 +213,15 @@ class AppModuleTest {
         )
 
         val cases = listOf(
-            ChatRoute(characterId = "char-vikar", sessionId = null, noteQuote = null),
-            ChatRoute(characterId = "char-vikar", sessionId = "sess-1", noteQuote = null),
+            ChatRoute(characterId = "char-edward", sessionId = null, noteQuote = null),
+            ChatRoute(characterId = "char-edward", sessionId = "sess-1", noteQuote = null),
             ChatRoute(
-                characterId = "char-agon",
+                characterId = "char-alphonse",
                 sessionId = null,
                 noteQuote = "simple space quote",
             ),
             ChatRoute(
-                characterId = "char-agon",
+                characterId = "char-alphonse",
                 sessionId = "sess-99",
                 noteQuote = "Line 1 with \"quotes\", 'apostrophes' & spaces\nLine 2: 100% / ? # = — emoji 🔥",
             ),

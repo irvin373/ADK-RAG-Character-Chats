@@ -287,10 +287,10 @@ private fun samplePreviewUiState(isDark: Boolean): ChatUiState {
     return ChatUiState(
         sessionId = "preview-session",
         character = ChatCharacter(
-            id = "vikar-id",
+            id = "edward-id",
             storyId = 1L,
-            slug = "vikar",
-            displayName = "Vikar",
+            slug = "edward",
+            displayName = "Edward",
             active = true,
         ),
         moodSlug = "warm",

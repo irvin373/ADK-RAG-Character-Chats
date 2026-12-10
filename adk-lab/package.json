@@ -1,0 +1,15 @@
+{
+  "name": "adk-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "chat": "node --env-file=.env main.ts",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@google/adk": "^2.5.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "FMA_E03_S01",
+  "episode": 3,
+  "scene": 1,
+  "title": "The Coded Notes",
+  "summary": "The library branch holding the notes of Marcoh has burned down. Sheska rewrites them from memory. Edward and Alphonse decode them and learn that the Philosopher Stone is made from living human souls.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE",
+    "SHESKA"
+  ],
+  "location": "Central library district",
+  "chronology_order": 7,
+  "source_spans": [
+    {
+      "episode": 3,
+      "scene": 1,
+      "paragraph_start": 19,
+      "paragraph_end": 21,
+      "text_hash": "90731bff71fe90fb99e164a7b7ee040bfd1427e675eb74326befd4fd8368bbc6"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 19,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "It was a cookbook the whole time. A cookbook hiding something rotten."
+    },
+    {
+      "paragraph": 20,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Human lives. The thing we were looking for is made of people."
+    },
+    {
+      "paragraph": 21,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "I will not buy our bodies with somebody else life."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

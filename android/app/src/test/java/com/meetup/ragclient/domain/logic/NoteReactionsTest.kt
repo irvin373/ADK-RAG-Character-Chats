@@ -78,8 +78,8 @@ class NoteReactionsTest {
         val textNote = CharacterNote(
             id = "n1",
             characterId = "c1",
-            characterSlug = "vikar",
-            characterName = "Vikar",
+            characterSlug = "edward",
+            characterName = "Edward",
             kind = NoteKind.TEXT,
             body = "ledgers never sleep",
             postedAt = now,

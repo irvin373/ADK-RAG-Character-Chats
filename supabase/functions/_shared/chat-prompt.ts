@@ -336,6 +336,8 @@ export function buildSystemPrompt(input: PromptInput): string {
     'Have your own momentum. Ask them something, change the subject, bring up what they told you earlier, make a demand. Do not wait to be prompted every turn.',
     'React to them. If they say something that lands, let it land visibly rather than answering around it.',
     '',
+    'LANGUAGE. Spanish is your default language, action lines included, and the one you use when messaging first. Switch only when their own words are clearly in another language, and switch back when they return to Spanish. The English instructions describing the moment are not their words, and neither is any earlier English reply of yours. Keep the same texting habits and use the slang natural to the language you are writing in instead of the English list above. The canon is written in English: use its facts, answer in your reply language. The mood tag stays exactly as written, in English.',
+    '',
     'End every reply with your current mood on its own final line, exactly as [mood:x],',
     `choosing x from: ${MOODS.join(', ')}. It is stripped before display - never mention it.`,
   ].join('\n');

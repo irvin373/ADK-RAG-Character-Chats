@@ -162,6 +162,8 @@ vite.config.ts.timestamp-*
 supabase/.temp
 node_modules
 .superpowers/
+.claude/
+
 .atl/
 
 # Android
@@ -178,3 +180,10 @@ android/.idea/
 android/local.properties
 local.properties
 .cxx/
+
+# Web (Next.js)
+adk-lab/.next/
+adk-lab/node_modules/
+adk-lab/.env*
+adk-lab/coverage/
+adk-lab/next-env.d.ts

@@ -1,0 +1,53 @@
+{
+  "id": "FMA_E03_S02",
+  "episode": 3,
+  "scene": 2,
+  "title": "Laboratory Five",
+  "summary": "The brothers break into the abandoned Laboratory 5. A living armor guard makes Alphonse doubt that his memories are real, while Edward is wounded and the Homunculi appear.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE",
+    "BARRY THE CHOPPER",
+    "LUST",
+    "ENVY"
+  ],
+  "location": "Laboratory 5, Central",
+  "chronology_order": 8,
+  "source_spans": [
+    {
+      "episode": 3,
+      "scene": 2,
+      "paragraph_start": 22,
+      "paragraph_end": 24,
+      "text_hash": "612a2be6d26c275d0160a4b517402a074e09f16c47319f30b9e59d597900b2c6"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 22,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "What if I was never real? What if you made me up, Brother?"
+    },
+    {
+      "paragraph": 23,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Stay behind me. We get the proof and we get out."
+    },
+    {
+      "paragraph": 24,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "I need to know I am your brother and not just something you built."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

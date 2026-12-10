@@ -1,0 +1,53 @@
+{
+  "id": "FMA_E01_S02",
+  "episode": 1,
+  "scene": 2,
+  "title": "Automail and a Silver Watch",
+  "summary": "Colonel Roy Mustang visits and tells the brothers about the State Alchemist program. Edward gets automail from Winry and Pinako, passes the exam and earns the title Fullmetal. The brothers burn their house and leave to find a way to restore their bodies.",
+  "participants": [
+    "EDWARD",
+    "ALPHONSE",
+    "ROY MUSTANG",
+    "WINRY",
+    "PINAKO"
+  ],
+  "location": "Resembool and East City",
+  "chronology_order": 2,
+  "source_spans": [
+    {
+      "episode": 1,
+      "scene": 2,
+      "paragraph_start": 4,
+      "paragraph_end": 6,
+      "text_hash": "1cd2f5dd3f508baa11bdb43bc58f0ed0666e903191172f2bc4af3616df586f39"
+    }
+  ],
+  "dialogue": [
+    {
+      "paragraph": 4,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "If joining the military gets Al his body back, I will wear their leash."
+    },
+    {
+      "paragraph": 5,
+      "speaker": "ALPHONSE",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "We are burning the house so we cannot run home when it gets hard, right?"
+    },
+    {
+      "paragraph": 6,
+      "speaker": "EDWARD",
+      "kind": "dialogue",
+      "parenthetical": null,
+      "quote_text": "Right. No going back until we are done."
+    }
+  ],
+  "narration": [],
+  "atomic_facts": [],
+  "character_perspectives": [],
+  "status": "draft",
+  "review_notes": []
+}

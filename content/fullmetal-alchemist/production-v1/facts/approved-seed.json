@@ -1,0 +1,152 @@
+{
+  "note": "Hand-written demo facts, in our own words. Pending editorial review.",
+  "review_status_default": "pending_editor_review",
+  "facts": [
+    {
+      "id": "F_TRANSMUTATION_COST",
+      "event_id": "FMA_E01_S01",
+      "subject": "edward",
+      "predicate": "lost_to_transmutation",
+      "object": {
+        "target": "left leg and right arm"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E01_S01",
+      "note": "The arm was the price of binding the soul of Alphonse."
+    },
+    {
+      "id": "F_ALPHONSE_ARMOR",
+      "event_id": "FMA_E01_S01",
+      "subject": "alphonse",
+      "predicate": "has_soul_bound_to",
+      "object": {
+        "target": "a suit of armor"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E01_S01",
+      "note": "Alphonse cannot eat, sleep or feel touch."
+    },
+    {
+      "id": "F_STATE_ALCHEMIST",
+      "event_id": "FMA_E01_S02",
+      "subject": "edward",
+      "predicate": "earns_title",
+      "object": {
+        "target": "Fullmetal Alchemist"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E01_S02"
+    },
+    {
+      "id": "F_CORNELLO_FRAUD",
+      "event_id": "FMA_E01_S03",
+      "subject": "cornello",
+      "predicate": "fakes_miracles_with",
+      "object": {
+        "target": "an imitation Philosopher Stone"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E01_S03"
+    },
+    {
+      "id": "F_NINA_CHIMERA",
+      "event_id": "FMA_E02_S01",
+      "subject": "shou_tucker",
+      "predicate": "made_chimera_from",
+      "object": {
+        "target": "his daughter Nina and the dog Alexander"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E02_S01"
+    },
+    {
+      "id": "F_SCAR_HUNTS",
+      "event_id": "FMA_E02_S02",
+      "subject": "scar",
+      "predicate": "hunts",
+      "object": {
+        "target": "State Alchemists"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E02_S02"
+    },
+    {
+      "id": "F_MARCOH_RESEARCH",
+      "event_id": "FMA_E02_S03",
+      "subject": "marcoh",
+      "predicate": "researched",
+      "object": {
+        "target": "the Philosopher Stone"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E02_S03"
+    },
+    {
+      "id": "F_STONE_INGREDIENT",
+      "event_id": "FMA_E03_S01",
+      "subject": "philosopher_stone",
+      "predicate": "is_made_from",
+      "object": {
+        "target": "living human souls"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E03_S01"
+    },
+    {
+      "id": "F_ALPHONSE_DOUBT",
+      "event_id": "FMA_E03_S02",
+      "subject": "alphonse",
+      "predicate": "doubts",
+      "object": {
+        "target": "whether his memories are real"
+      },
+      "fact_kind": "objective_fact",
+      "truth_status": "true",
+      "known_by": [
+        "edward",
+        "alphonse"
+      ],
+      "learned_at_event": "FMA_E03_S02"
+    }
+  ]
+}

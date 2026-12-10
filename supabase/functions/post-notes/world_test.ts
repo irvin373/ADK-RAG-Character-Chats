@@ -13,13 +13,13 @@ import {
   type WorldCharacter,
 } from './world.ts';
 
-const vikar: WorldCharacter = {
+const edward: WorldCharacter = {
   id: '11111111-1111-1111-1111-111111111111',
   story_id: 7,
-  slug: 'vikar',
-  display_name: 'Vikar Montebello',
+  slug: 'edward',
+  display_name: 'Edward Elric',
   persona: {
-    display_name: 'Vikar Montebello',
+    display_name: 'Edward Elric',
     identity: { role: 'Advisor son' },
     persona: {
       core: 'Composed and precise.',
@@ -31,14 +31,14 @@ const vikar: WorldCharacter = {
   },
 };
 
-const agon: WorldCharacter = {
+const alphonse: WorldCharacter = {
   id: '22222222-2222-2222-2222-222222222222',
   story_id: 7,
-  slug: 'agon',
-  display_name: 'Prince Agon',
+  slug: 'alphonse',
+  display_name: 'Alphonse Elric',
   persona: {
-    display_name: 'Prince Agon',
-    identity: { role: 'Crown Prince' },
+    display_name: 'Alphonse Elric',
+    identity: { role: 'State Alchemist' },
     persona: { core: 'Teasing and reckless.' },
     speech_style: { register: 'Loose' },
     motivations: { primary: 'Freedom' },
@@ -49,9 +49,9 @@ const agon: WorldCharacter = {
 Deno.test('world prompts use story_id (never series_id) and shared voice constants', () => {
   const evPrompt = buildCreateEventPrompt({
     storyId: 7,
-    storyTitle: 'Hired by the Heir',
-    leadCharacter: vikar,
-    cast: [vikar, agon],
+    storyTitle: 'Fullmetal Alchemist',
+    leadCharacter: edward,
+    cast: [edward, alphonse],
     recentEvents: [],
     recentNotes: [],
   });
@@ -60,19 +60,19 @@ Deno.test('world prompts use story_id (never series_id) and shared voice constan
   assertNotMatch(evPrompt.system, /series_id/i);
 
   const notePrompt = buildNotePrompt({
-    character: vikar,
+    character: edward,
     storyId: 7,
     event: {
       story_id: 7,
-      summary: 'Agon knocked over the ledger ink in the east hall.',
+      summary: 'Alphonse knocked over the ledger ink in the east hall.',
       status: 'ongoing',
       tone: 'petty',
       participants: [],
     },
     participant: {
-      character_id: vikar.id,
+      character_id: edward.id,
       role: 'involved',
-      knows: 'Agon was stalling.',
+      knows: 'Alphonse was stalling.',
       hiding: 'Actually kept the stained page.',
       stance: 'irritated',
     },
@@ -101,15 +101,15 @@ Deno.test('extractJsonObject safely handles fenced, prose-wrapped, and malformed
 });
 
 Deno.test('parseSocialEventPayload validates story_id, tones, roles, and filters invalid cast ids', () => {
-  const validIds = new Set([vikar.id, agon.id]);
+  const validIds = new Set([edward.id, alphonse.id]);
   const raw = '```json\n' + JSON.stringify({
-    summary: 'Agon left the academy terrace early.',
+    summary: 'Alphonse left the academy terrace early.',
     tone: 'UNKNOWN_TONE',
     status: 'ongoing',
     participants: [
-      { character_id: vikar.id, role: 'witness', knows: 'saw him leave', hiding: 'followed him', stance: 'cold' },
+      { character_id: edward.id, role: 'witness', knows: 'saw him leave', hiding: 'followed him', stance: 'cold' },
       { character_id: '99999999-9999-9999-9999-999999999999', role: 'involved', knows: 'fake', hiding: null, stance: null },
-      { character_id: vikar.id, role: 'involved', knows: 'duplicate', hiding: null, stance: null },
+      { character_id: edward.id, role: 'involved', knows: 'duplicate', hiding: null, stance: null },
     ],
   }) + '\n```';
 

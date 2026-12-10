@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edward - ADK lab</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 1rem; }
+    header, form { display: flex; gap: .5rem; align-items: center; }
+    header { justify-content: space-between; }
+    h1 { font-size: 1.1rem; }
+    .msg { white-space: pre-wrap; margin: .5rem 0; padding: .5rem .75rem; border: 1px solid #8886; border-radius: 8px; }
+    .you { margin-left: 3rem; }
+    .error { color: #d33; }
+    .log { font: 12px ui-monospace, monospace; opacity: .7; overflow-wrap: anywhere; }
+    input { flex: 1; min-width: 0; font: inherit; padding: .5rem; }
+    button, select { font: inherit; padding: .4rem .7rem; }
+  </style>
+</head>
+<body>
+  <div id="root">Loading React...</div>
+  <script type="module">
+    // No build step: React comes from a CDN and h() replaces JSX.
+    import React, { useState } from 'https://esm.sh/react@18.3.1';
+    import { createRoot } from 'https://esm.sh/react-dom@18.3.1/client';
+    const h = React.createElement;
+
+    function App() {
+      const [mode, setMode] = useState('callback');
+      const [sessionId, setSessionId] = useState();
+      const [items, setItems] = useState([]);
+      const [text, setText] = useState('');
+      const [busy, setBusy] = useState(false);
+
+      const add = (...next) => setItems((old) => [...old, ...next]);
+
+      // A session belongs to one agent, so changing mode starts a new conversation.
+      function changeMode(event) {
+        setMode(event.target.value);
+        setSessionId(undefined);
+        setItems([]);
+      }
+
+      async function submit(event) {
+        event.preventDefault();
+        const message = text.trim();
+        if (!message || busy) return;
+        setText('');
+        setBusy(true);
+        add({ kind: 'you', text: message });
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, mode, sessionId }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error);
+          setSessionId(data.sessionId);
+          add(...data.logs.map((line) => ({ kind: 'log', text: line })), { kind: 'edward', text: data.reply });
+        } catch (error) {
+          add({ kind: 'error', text: error.message });
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      return h(React.Fragment, null,
+        h('header', null,
+          h('h1', null, 'Edward'),
+          h('label', null, 'RAG ',
+            h('select', { value: mode, onChange: changeMode, disabled: busy },
+              ['callback', 'tool', 'off'].map((m) => h('option', { key: m, value: m }, m))))),
+        h('main', { 'aria-live': 'polite' },
+          items.map((item, i) =>
+            h('div', { key: i, className: item.kind === 'log' ? 'log' : `msg ${item.kind}` }, item.text)),
+          busy && h('div', { className: 'log' }, 'thinking...')),
+        h('form', { onSubmit: submit },
+          h('input', {
+            value: text,
+            onChange: (e) => setText(e.target.value),
+            placeholder: 'Ask Edward something',
+            'aria-label': 'Message',
+          }),
+          h('button', { disabled: busy }, 'Send')));
+    }
+
+    createRoot(document.getElementById('root')).render(h(App));
+  </script>
+</body>
+</html>
